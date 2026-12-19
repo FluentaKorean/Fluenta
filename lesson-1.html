@@ -98,22 +98,26 @@ function checkAnswer(){if(done)return;const a=activities[step];let correct=false
  if(a.kind==='choice'&&selected!==null)correct=a.options[selected][0]===a.answer;
  if(a.kind==='build'&&selectedTiles.length)correct=selectedTiles.map(i=>a.tiles[i]).join(' ')===a.answer.join(' ');
  if(a.kind==='match')correct=Object.keys(matched).length===a.pairs.length;
- if(!correct){if(a.kind==='picture'&&selected!==null)document.querySelectorAll('.picture-option')[selected].classList.add('wrong');if(a.kind==='choice'&&selected!==null)document.querySelectorAll('.choice')[selected].classList.add('wrong');setDock('bad','Not quite — try again!','Take another look. You can do this.');playTone(false);return}
- done=true;if(a.kind==='picture')document.querySelectorAll('.picture-option')[selected].classList.add('correct');if(a.kind==='choice')document.querySelectorAll('.choice')[selected].classList.add('correct');setDock('good',step===activities.length-1?'Excellent!':'Correct!','You got it. Keep your streak of learning going.');$('checkButton').hidden=true;$('continueButton').hidden=false;playTone(true);if(a.audio)speak(a.audio);else if(a.korean)speak(a.korean);
+ if(!correct){if(a.kind==='picture'&&selected!==null)document.querySelectorAll('.picture-option')[selected].classList.add('wrong');if(a.kind==='choice'&&selected!==null)document.querySelectorAll('.choice')[selected].classList.add('wrong');setDock('bad','Not quite — try again!','Take another look. You can do this.');playSound('incorrect');return}
+ done=true;if(a.kind==='picture')document.querySelectorAll('.picture-option')[selected].classList.add('correct');if(a.kind==='choice')document.querySelectorAll('.choice')[selected].classList.add('correct');setDock('good',step===activities.length-1?'Excellent!':'Correct!','You got it. Keep your streak of learning going.');$('checkButton').hidden=true;$('continueButton').hidden=false;playSound('correct');if(a.audio)speak(a.audio);else if(a.korean)speak(a.korean);
 }
-function playTone(ok){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=new AC(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=ok?660:190;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.09,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.18);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.19);setTimeout(()=>c.close(),260)}
-function continueLesson(){if(!done)return;if(step<activities.length-1){step++;render();window.scrollTo({top:0,behavior:'smooth'})}else finishLesson()}
-function finishLesson(){
-  // Rewards are added only when the learner presses Claim Rewards.
-  // There is no lifetime one-claim limit: replaying this lesson earns rewards again.
-  rewardsClaimed=false;
-  const claimButton=$('claimRewardsButton');
-  claimButton.disabled=false;
-  claimButton.textContent='CLAIM REWARDS';
-  $('completionScreen').classList.add('show');
-  $('feedbackDock').style.display='none';
-  $('lessonMain').style.display='none';
-  document.querySelector('.lesson-hud').style.display='none';
+function continueLesson(){
+  if(step < activities.length - 1){
+    step++;
+    render();
+  } else {
+    $('completionScreen').classList.add('show');
+    $('feedbackDock').style.display='none';
+    $('lessonMain').style.display='none';
+    document.querySelector('.lesson-hud').style.display='none';
+    playSound('lesson-complete');
+  }
+}
+function playSound(name){
+  const audio = new Audio('sounds/' + name + '.mp3');
+  audio.volume = 0.5;
+  audio.play().catch(error => console.log('Sound could not play:', error));
+
 }
 function claimRewards(){
   if(rewardsClaimed){returnToLessons();return;}
