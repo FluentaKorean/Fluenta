@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
 
-<title>Fluenta Korean</title>
+<title>Fluenta | Learn Korean</title>
 <link rel="icon" type="image/png" href="fluentaicon.png">
 
 <style>
@@ -34,7 +34,7 @@ button {
 
 #signupScreen {
     min-height: 100vh;
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
     padding: 30px;
@@ -133,7 +133,7 @@ button {
 ========================= */
 
 #mainWebsite {
-    display: none;
+    display: block;
     min-height: 100vh;
 }
 
@@ -1308,6 +1308,19 @@ html {
     }
 }
 
+
+.auth-back-button {
+    display: block;
+    width: 100%;
+    margin-top: 13px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: #ff8db8;
+    font-size: 14px;
+}
+.auth-back-button:hover { color: #ffffff; }
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1390,6 +1403,8 @@ document.addEventListener("DOMContentLoaded", function () {
             Start your Korean journey with Fluenta.
         </p>
 
+        <button class="auth-back-button" type="button" onclick="closeAuthScreen()">← Back to Fluenta</button>
+
         <div class="input-group signup-only">
             <label>Name</label>
             <input id="name" type="text" placeholder="Your name">
@@ -1448,7 +1463,7 @@ document.addEventListener("DOMContentLoaded", function () {
         </button>
 
         <div class="logo">
-            Fluenta <span>Korean</span>
+            Fluenta
         </div>
 
         <div class="fluenta-reward-counters" aria-label="Your rewards">
@@ -1573,7 +1588,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div id="mascotFallback" class="mascot-fallback">
                     Fluenta's mascot image could not be found.<br>
-                    Make sure <strong>fluenta.png.png</strong> is beside <strong>index.html</strong>.
+                    Make sure the selected mascot image is beside <strong>index.html</strong>.
                 </div>
 
             </div>
@@ -1897,13 +1912,19 @@ document.addEventListener("DOMContentLoaded", updateFluentaRewardDisplay);
 let fluentaAuthMode = "signup";
 
 function openAuthScreen() {
-    // Always open the account screen in sign-up mode.
+    // The homepage is always the entry point. Open account creation only on request.
     if (fluentaAuthMode === "login") {
         toggleAuthMode();
     }
 
     document.getElementById("mainWebsite").style.display = "none";
     document.getElementById("signupScreen").style.display = "flex";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeAuthScreen() {
+    document.getElementById("signupScreen").style.display = "none";
+    document.getElementById("mainWebsite").style.display = "block";
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -2390,40 +2411,49 @@ document.addEventListener("keydown", function(event) {
 </script>
 
 <!-- =====================================================
-     AUTOMATIC MASCOT SWITCHER
+     AUTOMATIC SEASONAL MASCOT SWITCHER
+     Uses the date/time on the visitor's own device.
 ===================================================== -->
-
 <script>
 (function () {
     const mascot = document.getElementById("fluentaHomeMascot");
     if (!mascot) return;
 
     const normalImage = "fluenta.png.png";
+    const christmasImage = "mascot-christmas.png";
     const halloweenImage = "halloween-mascot.png";
     const blinkImage = "fluenta-blink.png";
 
-    // Test mode: add ?halloween=1 to the page address.
-    // Automatic mode: show the Halloween mascot every October 31.
-    const params = new URLSearchParams(window.location.search);
+    // JavaScript Date uses the visitor's device-local calendar date.
     const today = new Date();
-    const isHalloween =
-        (today.getMonth() === 9 && today.getDate() === 31) ||
-        params.get("halloween") === "1";
+    const isChristmas = today.getMonth() === 11 && today.getDate() === 25;
+    const isHalloween = today.getMonth() === 9 && today.getDate() === 31;
 
-    if (isHalloween) {
-        mascot.onerror = function () {
-            console.error("Could not load halloween-mascot.png. Check its filename and folder.");
-            mascot.onerror = mascotFailed;
-            mascot.src = normalImage;
-        };
-        mascot.src = halloweenImage;
-        return;
+    let seasonalImage = normalImage;
+    if (isChristmas) {
+        seasonalImage = christmasImage;
+    } else if (isHalloween) {
+        seasonalImage = halloweenImage;
     }
 
-    mascot.onerror = mascotFailed;
-    mascot.src = normalImage;
+    mascot.dataset.seasonalImage = seasonalImage;
+    mascot.onerror = function () {
+        console.error("Could not load " + seasonalImage + ". Check that the file is beside index.html.");
+        if (seasonalImage !== normalImage) {
+            seasonalImage = normalImage;
+            mascot.dataset.seasonalImage = normalImage;
+            mascot.onerror = mascotFailed;
+            mascot.src = normalImage;
+        } else {
+            mascot.onerror = mascotFailed;
+            mascotFailed();
+        }
+    };
+    mascot.src = seasonalImage;
 
-    // Keep the normal mascot blinking on ordinary days.
+    // Seasonal artwork stays still. The normal mascot keeps its existing blink.
+    if (seasonalImage !== normalImage) return;
+
     const blinkPreload = new Image();
     blinkPreload.onload = function () {
         function scheduleBlink() {
@@ -2431,7 +2461,7 @@ document.addEventListener("keydown", function(event) {
             if (home && home.classList.contains("active")) {
                 mascot.src = blinkImage;
                 window.setTimeout(function () {
-                    mascot.src = normalImage;
+                    mascot.src = mascot.dataset.seasonalImage || normalImage;
                 }, 180);
             }
             window.setTimeout(scheduleBlink, 2500 + Math.random() * 2500);
@@ -2443,6 +2473,7 @@ document.addEventListener("keydown", function(event) {
     };
     blinkPreload.src = blinkImage;
 })();
+
 </script>
 </body>
 </html>
