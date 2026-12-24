@@ -1,147 +1,1484 @@
+
 <!DOCTYPE html>
-<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10191d">
-<title>Lesson 1 · Order at a Café | Fluenta Korean</title>
-<link rel="icon" type="image/png" href="fluenta.png.png">
+<title>Lesson 1 · Order at a Café | Fluenta</title>
+<link rel="icon" href="fluenta.png.png">
+
 <style>
-:root{--bg:#10191d;--panel:#142126;--panel2:#19282e;--line:#35474e;--muted:#a4b2b8;--white:#f7fbfc;--pink:#ed4c8d;--pink2:#ff79b2;--pinksoft:#ffc2dc;--green:#a8ed42;--green-dark:#5e9e20;--red:#ff777e;--gold:#ffd65a;--shadow:0 18px 50px #0005}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100vh;overflow-x:hidden}button{font:inherit}button:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
-/* lesson HUD, inspired by the reference video's clean full-screen lesson layout */
-.lesson-hud{height:76px;display:grid;grid-template-columns:52px minmax(100px,1fr) 48px;align-items:center;gap:20px;padding:0 clamp(16px,4vw,56px);border-bottom:1px solid #ffffff0b;background:#10191df2;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
-.exit-x{width:42px;height:42px;border:0;border-radius:13px;background:transparent;color:#829097;font-size:31px;font-weight:300;line-height:1;cursor:pointer;transition:.18s}.exit-x:hover{background:#ffffff0d;color:#dce4e7}
-.progress-wrap{display:flex;align-items:center;gap:13px}.progress-track{height:13px;background:#2b3b42;border-radius:99px;overflow:hidden;flex:1;box-shadow:inset 0 1px 3px #0005}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#d93678,#ff79b2);border-radius:99px;transition:width .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px #ed4c8d55}.progress-count{font-size:12px;font-weight:850;color:#aebbc0;min-width:35px;text-align:right;font-variant-numeric:tabular-nums}.lesson-mark{font-size:12px;font-weight:900;color:var(--pinksoft);letter-spacing:.8px;text-align:right}
-main{width:min(900px,100%);margin:0 auto;padding:clamp(22px,4vh,42px) clamp(18px,4vw,42px) 128px}.prompt-heading{font-size:clamp(25px,4vw,35px);line-height:1.18;letter-spacing:-.8px;margin:0 0 7px;font-weight:850}.prompt-sub{margin:0;color:var(--muted);font-size:15px;line-height:1.55}.scene{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:center;gap:18px;margin:26px 0 24px;min-height:150px}.mascot-wrap{height:148px;display:flex;align-items:flex-end;justify-content:center}.mascot{max-height:145px;max-width:135px;width:auto;object-fit:contain;filter:drop-shadow(0 12px 18px #0005);animation:mascotBob 3.2s ease-in-out infinite}.mascot-fallback{display:none;width:105px;height:112px;border-radius:34px 34px 24px 24px;background:linear-gradient(145deg,#ff8abb,#d93678);align-items:center;justify-content:center;font-size:20px;font-weight:950;color:white;box-shadow:0 12px 24px #0004}.speech{position:relative;max-width:590px;min-height:86px;border:2px solid var(--line);border-radius:20px;background:#132127;padding:18px 20px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 25px #0002}.speech:before{content:"";position:absolute;left:-9px;bottom:27px;width:15px;height:15px;background:#132127;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}.speech-copy{font-size:15px;line-height:1.55;color:#e9f0f2}.speech-copy strong{color:#fff}.speech-korean{font-size:23px;font-weight:900;color:var(--pinksoft);display:block;margin-top:3px}.audio-btn{flex:0 0 43px;width:43px;height:43px;border:1px solid #3a5661;border-radius:13px;background:#20343d;color:#8bdcf5;font-size:20px;cursor:pointer}.audio-btn:hover{background:#294650;transform:translateY(-1px)}
-.exercise{min-height:240px;animation:enterActivity .36s cubic-bezier(.2,.8,.2,1) both}.exercise.kick{animation:enterActivity .36s cubic-bezier(.2,.8,.2,1) both}@keyframes enterActivity{from{opacity:0;transform:translateX(-52px)}to{opacity:1;transform:translateX(0)}}@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.learn-card{max-width:650px;margin:4px auto 0;padding:28px 22px;border:2px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#17282e,#132127);text-align:center;box-shadow:var(--shadow)}.learn-word{font-size:clamp(58px,11vw,86px);font-weight:950;line-height:1.1;letter-spacing:-2px;color:#fff}.learn-meaning{font-size:22px;font-weight:850;margin:12px 0 5px}.learn-note{color:var(--muted);font-size:14px;line-height:1.6;max-width:470px;margin:10px auto 0}.mini-tag{display:inline-flex;padding:6px 10px;border-radius:999px;background:#ed4c8d1c;color:var(--pinksoft);font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;margin-bottom:15px}
-.picture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}.picture-option{min-height:184px;border:2px solid var(--line);border-radius:19px;background:#142329;color:white;padding:15px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .16s,border-color .16s,background .16s}.picture-option:hover{transform:translateY(-3px);border-color:#e96da0;background:#192a31}.picture-art{width:100%;height:90px;display:grid;place-items:center;font-size:65px;filter:drop-shadow(0 7px 8px #0004)}.picture-label{font-weight:850;font-size:14px;color:#d9e2e5}.picture-option.selected{border-color:var(--pink2);background:#ed4c8d18;box-shadow:0 0 0 2px #ed4c8d24}.picture-option.correct{border-color:#a8ed42;background:#a8ed4212}.picture-option.wrong{border-color:var(--red);background:#ff777e12;animation:shake .25s}@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
-.choice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:700px;margin:0 auto}.choice{min-height:66px;border:2px solid var(--line);border-radius:16px;background:#142329;color:#f5f9fa;text-align:left;padding:14px 17px;font-size:17px;font-weight:800;cursor:pointer;transition:.16s}.choice:hover{border-color:var(--pink2);transform:translateY(-2px)}.choice .choice-korean{font-size:23px;color:var(--pinksoft);margin-right:8px}.choice.selected{border-color:var(--pink2);background:#ed4c8d1c}.choice.correct{border-color:#a8ed42;background:#a8ed4212}.choice.wrong{border-color:var(--red);background:#ff777e12}
-.word-bank{max-width:700px;margin:0 auto}.answer-zone{min-height:68px;border-bottom:2px solid #49616a;border-top:2px solid #263a42;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px 6px;margin:12px 0 25px}.answer-placeholder{color:#7e9098;font-size:14px}.tile{border:2px solid #435963;border-radius:12px;background:#1c3038;color:#fff;padding:11px 16px;font-size:19px;font-weight:850;cursor:pointer;box-shadow:0 3px 0 #0b1519;transition:.15s}.tile:hover{border-color:var(--pink2);transform:translateY(-2px)}.tile.used{opacity:.35;cursor:default;transform:none}.bank-tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.bank-tiles .tile{background:#1b2a30}
-.matching{max-width:700px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}.match-column h3{font-size:12px;letter-spacing:1px;color:#91a2a9;text-transform:uppercase;margin:0 0 10px}.match-item{width:100%;min-height:58px;margin-bottom:10px;border:2px solid var(--line);border-radius:14px;background:#142329;color:white;font-size:17px;font-weight:850;cursor:pointer;padding:12px}.match-item.active{border-color:var(--pink2);background:#ed4c8d18}.match-item.matched{border-color:#a8ed42;background:#a8ed4212;color:#c9f58d;cursor:default}.match-item:disabled{opacity:1}
-/* fixed feedback dock, like the reference lesson's bottom check/continue area */
-.feedback-dock{position:fixed;left:0;right:0;bottom:0;z-index:15;min-height:92px;background:#17272d;border-top:1px solid #40535b;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px clamp(18px,6vw,80px);transform:translateY(0);transition:background .2s}.feedback-dock.good{background:#1b302a;border-top-color:#4b7957}.feedback-dock.bad{background:#302226;border-top-color:#79464b}.feedback-message{display:flex;align-items:center;gap:13px;min-height:48px}.feedback-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#253941;color:#c5d2d7;font-size:22px;font-weight:950}.feedback-dock.good .feedback-icon{background:#284a35;color:#b7f26a}.feedback-dock.bad .feedback-icon{background:#512d33;color:#ff9ba0}.feedback-title{font-size:17px;font-weight:950}.feedback-detail{font-size:13px;color:#aebbc0;margin-top:3px;line-height:1.4}.feedback-dock.good .feedback-title{color:#b7f26a}.feedback-dock.bad .feedback-title{color:#ff9ba0}.dock-actions{display:flex;align-items:center;gap:10px}.check-btn,.continue-btn{min-width:155px;min-height:52px;border:0;border-radius:15px;padding:13px 22px;background:var(--pink);color:white;font-weight:950;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 0 #9e2859,0 9px 20px #ed4c8d24;transition:.15s}.check-btn:hover,.continue-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.check-btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5);transform:none}.continue-btn{background:#a8ed42;color:#17251a;box-shadow:0 4px 0 #5e9e20,0 9px 20px #a8ed4222}.try-btn{border:1px solid #65777e;background:transparent;color:#d8e2e5;border-radius:13px;padding:12px 17px;font-weight:850;cursor:pointer}
-/* exit confirmation */
-.modal-backdrop{position:fixed;inset:0;z-index:50;background:#03090bd9;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex;animation:fadeIn .18s ease}@keyframes fadeIn{from{opacity:0}to{opacity:1}}.exit-modal{width:min(420px,100%);border:1px solid #43545b;border-radius:23px;background:#17262c;padding:27px;box-shadow:0 25px 90px #0009;text-align:center;animation:pop .2s ease}@keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}to{transform:scale(1);opacity:1}}.exit-symbol{font-size:34px;margin-bottom:10px}.exit-modal h2{font-size:23px;margin:0 0 8px}.exit-modal p{color:#aab8bd;font-size:14px;line-height:1.6;margin:0 0 22px}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.modal-no,.modal-yes{min-height:48px;border-radius:13px;font-weight:900;cursor:pointer}.modal-no{border:1px solid #53656d;background:#25373e;color:white}.modal-yes{border:0;background:#ed4c8d;color:white}
-/* completion */
-.completion{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 35%,#273c42 0,#10191d 58%);display:none;align-items:center;justify-content:center;padding:24px;overflow:hidden}.completion.show{display:flex;animation:completionSweep .62s cubic-bezier(.18,.8,.2,1) both}@keyframes completionSweep{from{transform:translateX(-100%);opacity:.6}to{transform:translateX(0);opacity:1}}.completion-card{width:min(580px,100%);text-align:center}.completion-mascot{height:150px;max-width:150px;object-fit:contain;filter:drop-shadow(0 15px 20px #0005);animation:mascotBob 2.5s infinite}.sparkles{font-size:25px;letter-spacing:14px;color:var(--gold);margin:5px 0}.completion h1{font-size:clamp(34px,7vw,54px);margin:5px 0 8px;color:#fff}.completion p{color:#b9c7cc;line-height:1.6;margin:0 auto 22px;max-width:440px} .reward-row{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:22px auto 25px;max-width:390px}.reward-card{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 14px;border:1px solid #ffffff24;border-radius:17px;background:linear-gradient(145deg,#20343c,#17272d);box-shadow:0 8px 20px #0003}.reward-card.xp{border-color:#f1c94e66;background:linear-gradient(145deg,#3a3420,#222a2a)}.reward-card.feathers{border-color:#ed4c8d77;background:linear-gradient(145deg,#3a2030,#22272d)}.reward-card img{width:39px;height:39px;object-fit:contain;flex:0 0 39px}.reward-amount{font-size:20px;font-weight:950;color:#fff;white-space:nowrap}.reward-name{font-size:11px;color:#b8c6cb;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-top:2px}.completion-btn{display:block;width:min(330px,100%);margin:0 auto;min-height:54px;border:0;border-radius:15px;background:var(--pink);color:white;font-weight:950;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #9e2859}.completion-btn:disabled{opacity:.75;cursor:default}@media(max-width:390px){.reward-row{gap:8px}.reward-card{padding:11px 8px;gap:7px}.reward-card img{width:32px;height:32px;flex-basis:32px}.reward-amount{font-size:18px}}
-@media(max-width:650px){.lesson-hud{height:64px;grid-template-columns:40px 1fr 35px;gap:10px;padding:0 13px}.exit-x{width:38px;height:38px;font-size:29px}.lesson-mark{font-size:10px}.progress-track{height:11px}.progress-count{font-size:11px}.scene{grid-template-columns:88px minmax(0,1fr);gap:12px;margin:20px 0;min-height:120px}.mascot-wrap{height:120px}.mascot{max-width:88px;max-height:116px}.speech{padding:13px 14px;min-height:75px;border-radius:16px}.speech-copy{font-size:13px}.speech-korean{font-size:20px}.audio-btn{width:38px;height:38px;flex-basis:38px}.picture-grid{gap:8px}.picture-option{min-height:145px;padding:8px 5px;border-radius:15px}.picture-art{height:72px;font-size:49px}.picture-label{font-size:12px}.choice-list{grid-template-columns:1fr;gap:9px}.choice{min-height:57px;padding:12px 14px;font-size:16px}.matching{gap:10px}.match-item{font-size:15px;padding:10px 6px;min-height:54px}.feedback-dock{min-height:82px;padding:10px 13px;gap:9px}.feedback-icon{width:34px;height:34px;flex-basis:34px;font-size:18px}.feedback-title{font-size:14px}.feedback-detail{font-size:11px;max-width:190px}.check-btn,.continue-btn{min-width:105px;min-height:47px;padding:11px 13px;font-size:12px}.try-btn{padding:10px;font-size:12px}.dock-actions{gap:6px}main{padding-top:22px}.prompt-heading{font-size:25px}.prompt-sub{font-size:13px}.exercise{min-height:230px}}
-@media(max-width:380px){.scene{grid-template-columns:72px 1fr}.mascot{max-width:72px}.feedback-detail{max-width:135px}.check-btn,.continue-btn{min-width:92px;padding:10px}.picture-art{font-size:43px}}
+:root{
+--bg:#10191d;
+--panel:#142329;
+--panel2:#1b3038;
+--line:#35474e;
+--muted:#a4b2b8;
+--white:#f7fbfc;
+--pink:#ed4c8d;
+--pink2:#ff79b2;
+--pinksoft:#ffc2dc;
+--green:#a8ed42;
+--red:#ff777e;
+--blue:#258cff;
+--gold:#ffd65a;
+}
+*{box-sizing:border-box}
+html,body{
+margin:0;min-height:100%;background:var(--bg);
+color:var(--white);
+font-family:Inter,system-ui,sans-serif
+}
+body{min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
+
+.lesson-hud{
+height:76px;display:grid;
+grid-template-columns:45px 1fr 75px;
+align-items:center;gap:17px;
+padding:0 clamp(14px,4vw,55px);
+border-bottom:1px solid #ffffff0b;
+background:#10191df2;
+position:sticky;top:0;z-index:20;
+backdrop-filter:blur(12px)
+}
+.exit-x{
+width:42px;height:42px;border:0;border-radius:13px;
+background:transparent;color:#829097;font-size:31px
+}
+.progress-wrap{display:flex;align-items:center;gap:13px}
+.progress-track{
+height:13px;background:#2b3b42;
+border-radius:99px;overflow:hidden;flex:1
+}
+.progress-fill{
+height:100%;width:0;
+background:linear-gradient(90deg,#d93678,#ff79b2);
+border-radius:99px;transition:width .38s
+}
+.progress-count{
+font-size:12px;font-weight:850;color:#aebbc0;
+min-width:42px;text-align:right
+}
+.lesson-mark{
+font-size:12px;font-weight:900;
+color:var(--pinksoft);letter-spacing:.8px;text-align:right
+}
+
+main{
+width:min(900px,100%);margin:auto;
+padding:32px 22px 145px
+}
+.prompt-heading{
+font-size:clamp(25px,4vw,35px);
+margin:0 0 7px;font-weight:850
+}
+.prompt-sub{
+margin:0;color:var(--muted);
+font-size:15px;line-height:1.55
+}
+
+.scene{
+display:grid;grid-template-columns:142px 1fr;
+align-items:center;gap:18px;
+margin:26px 0;min-height:145px
+}
+.mascot-wrap{
+height:145px;display:flex;
+align-items:flex-end;justify-content:center
+}
+.mascot{
+max-height:140px;max-width:130px;
+object-fit:contain;animation:bob 3s infinite
+}
+#kaiCanvas{
+width:130px;
+height:140px;
+display:none;
+object-fit:contain;
+}
+.mascot-fallback{
+display:none;width:100px;height:110px;
+border-radius:30px;
+background:linear-gradient(145deg,#ff8abb,#d93678);
+align-items:center;justify-content:center;font-weight:950
+}
+.speech{
+position:relative;min-height:85px;
+border:2px solid var(--line);border-radius:20px;
+background:#132127;padding:17px;
+display:flex;align-items:center;gap:12px
+}
+.speech:before{
+content:"";position:absolute;left:-9px;bottom:27px;
+width:15px;height:15px;background:#132127;
+border-left:2px solid var(--line);
+border-bottom:2px solid var(--line);
+transform:rotate(45deg)
+}
+.speech-copy{font-size:15px;line-height:1.55;flex:1}
+.speech-korean{
+font-size:23px;font-weight:900;
+color:var(--pinksoft);display:block;margin-top:3px
+}
+.audio-btn{
+width:43px;height:43px;border:1px solid #3a5661;
+border-radius:13px;background:#20343d;
+color:#8bdcf5;font-size:18px;flex-shrink:0
+}
+@keyframes bob{50%{transform:translateY(-5px)}}
+
+.exercise{min-height:230px;animation:enter .35s ease}
+@keyframes enter{
+from{opacity:0;transform:translateX(-25px)}
+to{opacity:1;transform:translateX(0)}
+}
+
+.learn-card{
+max-width:650px;margin:4px auto;padding:28px 22px;
+border:2px solid var(--line);border-radius:24px;
+background:linear-gradient(145deg,#17282e,#132127);
+text-align:center;box-shadow:0 18px 50px #0005
+}
+.mini-tag{
+display:inline-block;padding:6px 10px;border-radius:99px;
+background:#ed4c8d1c;color:var(--pinksoft);
+font-size:11px;font-weight:900;margin-bottom:15px
+}
+.learn-word{
+font-size:clamp(58px,11vw,86px);
+font-weight:950;line-height:1.1
+}
+.learn-meaning{font-size:22px;font-weight:850;margin:12px 0 5px}
+.learn-note{
+color:var(--muted);font-size:14px;line-height:1.6;
+max-width:470px;margin:12px auto
+}
+
+.picture-grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:14px;max-width:720px;margin:auto
+}
+.picture-option{
+min-height:175px;border:2px solid var(--line);
+border-radius:19px;background:#142329;color:white;
+padding:12px 8px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:12px;
+transition:.16s
+}
+.picture-option:hover{border-color:var(--pink2);transform:translateY(-3px)}
+.picture-art{
+width:100%;height:95px;display:grid;place-items:center
+}
+.picture-art img{max-width:100%;max-height:90px;object-fit:contain}
+.picture-fallback{
+display:none;color:var(--pinksoft);font-size:12px;
+border:1px dashed #526770;border-radius:12px;padding:15px
+}
+.picture-label{font-size:14px;font-weight:850}
+.picture-option.selected{border-color:var(--pink2);background:#ed4c8d18}
+.picture-option.correct{border-color:var(--green);background:#a8ed4212}
+.picture-option.wrong{border-color:var(--red);background:#ff777e12;animation:shake .25s}
+@keyframes shake{
+25%{transform:translateX(-4px)}
+50%{transform:translateX(4px)}
+75%{transform:translateX(-3px)}
+}
+
+.word-bank{max-width:700px;margin:auto}
+.answer-zone{
+min-height:78px;border:2px dashed #405963;
+border-radius:16px;
+display:flex;align-items:center;justify-content:center;
+gap:9px;flex-wrap:wrap;padding:12px;margin:12px 0 22px
+}
+.answer-placeholder{color:#7e9098;font-size:14px}
+.tile{
+border:2px solid #435963;border-radius:12px;
+background:#1c3038;color:white;padding:11px 16px;
+font-size:19px;font-weight:850
+}
+.tile.used{opacity:.3;cursor:not-allowed}
+.answer-tile{border-color:var(--pink2);background:#ed4c8d22}
+.bank-tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.build-instruction{text-align:center;color:var(--muted);font-size:13px;margin-bottom:15px}
+
+.matching{
+max-width:700px;margin:auto;
+display:grid;grid-template-columns:1fr 1fr;gap:20px
+}
+.match-column h3{font-size:12px;letter-spacing:1px;color:#91a2a9}
+.match-item{
+width:100%;min-height:55px;margin-bottom:10px;
+border:2px solid var(--line);border-radius:14px;
+background:#142329;color:white;
+font-size:17px;font-weight:850;padding:12px
+}
+.match-item.active{border-color:var(--pink2)}
+.match-item.matched{border-color:var(--green);background:#a8ed4212;color:#c9f58d}
+
+.explain{
+max-width:700px;margin:22px auto;
+border:1px solid #40545d;border-radius:19px;
+background:#142329;overflow:hidden
+}
+.explain-head{
+width:100%;display:flex;justify-content:space-between;
+padding:16px;background:#1a2d34;
+color:white;border:0;font-weight:950;text-align:left
+}
+.explain-body{display:none;padding:17px}
+.explain.open .explain-body{display:block}
+.explain-intro{color:#aebbc0;font-size:13px}
+.explain-parts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.explain-bubble{
+border:2px solid var(--blue);background:#172f49;
+color:white;border-radius:99px;padding:11px 17px;
+font-size:20px;font-weight:950;box-shadow:0 0 0 2px var(--pink)
+}
+.explain-bubble.active{background:#245b8b}
+.explain-detail{
+background:#20343c;border:1px solid #40545d;
+border-radius:14px;padding:14px;color:#eaf1f3;line-height:1.7;min-height:65px
+}
+.explain-detail strong{color:var(--pinksoft)}
+
+.feedback-dock{
+position:fixed;left:0;right:0;bottom:0;z-index:15;
+min-height:92px;background:#17272d;
+border-top:1px solid #40535b;
+display:flex;align-items:center;justify-content:space-between;
+gap:18px;padding:15px clamp(18px,6vw,80px)
+}
+.feedback-dock.good{background:#1b302a;border-top-color:#4b7957}
+.feedback-dock.bad{background:#302226;border-top-color:#79464b}
+.feedback-message{display:flex;align-items:center;gap:13px;min-width:0}
+.feedback-icon{
+width:42px;height:42px;flex:0 0 42px;
+border-radius:50%;display:grid;place-items:center;
+background:#253941;font-size:22px;font-weight:950
+}
+.feedback-dock.good .feedback-icon{background:#284a35;color:#b7f26a}
+.feedback-dock.bad .feedback-icon{background:#512d33;color:#ff9ba0}
+.feedback-title{font-size:17px;font-weight:950}
+.feedback-detail{font-size:13px;color:#aebbc0;margin-top:3px;line-height:1.4;max-width:510px}
+.feedback-dock.good .feedback-title{color:#b7f26a}
+.feedback-dock.bad .feedback-title{color:#ff9ba0}
+.dock-actions{display:flex;gap:10px;flex-shrink:0}
+.check-btn,.continue-btn{
+min-width:145px;min-height:52px;border:0;
+border-radius:15px;padding:13px 18px;
+background:var(--pink);color:white;
+font-weight:950;box-shadow:0 4px 0 #9e2859
+}
+.check-btn:disabled{opacity:.42;cursor:not-allowed}
+.continue-btn{background:var(--green);color:#17251a;box-shadow:0 4px 0 #5e9e20}
+.continue-btn.bad-next{background:var(--red);color:#32191c;box-shadow:0 4px 0 #a9474d}
+
+.modal-backdrop{
+position:fixed;inset:0;z-index:50;background:#03090bd9;
+display:none;align-items:center;justify-content:center;padding:20px
+}
+.modal-backdrop.show{display:flex}
+.exit-modal{
+width:min(420px,100%);border:1px solid #43545b;
+border-radius:23px;background:#17262c;padding:27px;text-align:center
+}
+.exit-modal h2{font-size:23px}
+.exit-modal p{color:#aab8bd;font-size:14px;line-height:1.6}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.modal-no,.modal-yes{min-height:48px;border-radius:13px;font-weight:900}
+.modal-no{border:1px solid #53656d;background:#25373e;color:white}
+.modal-yes{border:0;background:var(--pink);color:white}
+
+.completion{
+position:fixed;inset:0;z-index:40;
+background:radial-gradient(circle at 50% 35%,#273c42,#10191d 58%);
+display:none;align-items:center;justify-content:center;
+padding:24px;overflow:auto
+}
+.completion.show{display:flex;animation:popin .5s ease}
+@keyframes popin{
+from{opacity:0;transform:scale(.96)}
+to{opacity:1;transform:scale(1)}
+}
+.completion-card{width:min(580px,100%);text-align:center;position:relative;z-index:2}
+.completion-mascot{
+height:145px;max-width:150px;object-fit:contain;animation:bob 2.5s infinite
+}
+.completion h1{font-size:clamp(34px,7vw,54px);margin:16px 0}
+.completion p{color:#b9c7cc;line-height:1.6;max-width:440px;margin:0 auto 22px}
+.completion-btn{
+display:block;width:min(330px,100%);margin:18px auto 0;min-height:54px;
+border:0;border-radius:15px;background:var(--pink);color:white;
+font-weight:950;box-shadow:0 5px 0 #9e2859
+}
+.reward-reveal{min-height:200px;display:flex;align-items:center;justify-content:center;gap:25px;margin:20px auto}
+.reward-reveal img{
+width:145px;height:150px;object-fit:contain;
+animation:rewardPop .6s cubic-bezier(.2,1.5,.4,1);
+filter:drop-shadow(0 0 20px #ed4c8d66)
+}
+.reward-number{font-size:clamp(45px,9vw,65px);font-weight:1000;color:var(--pink2)}
+.reward-number.xp-number{color:var(--gold)}
+.reward-label{font-size:16px;color:white;font-weight:950;letter-spacing:1px}
+@keyframes rewardPop{
+from{transform:scale(.2) rotate(-30deg);opacity:0}
+to{transform:scale(1) rotate(0);opacity:1}
+}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti-piece{
+position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;
+animation:fall var(--fall,2.5s) linear forwards;
+transform:rotate(var(--rot,0deg))
+}
+@keyframes fall{
+to{transform:translate3d(var(--drift,30px),110vh,0) rotate(760deg);opacity:.9}
+}
+
+@media(max-width:650px){
+.lesson-hud{height:64px;grid-template-columns:40px 1fr 55px;gap:10px;padding:0 13px}
+.scene{grid-template-columns:82px 1fr;gap:12px;margin:20px 0;min-height:115px}
+.mascot-wrap{height:115px}
+.mascot{max-width:82px;max-height:110px}
+#kaiCanvas{width:82px;height:110px}
+.speech{padding:13px;min-height:75px}
+.speech-copy{font-size:13px}
+.picture-grid{gap:8px}
+.picture-option{min-height:140px;padding:8px 5px}
+.picture-art{height:75px}
+.picture-art img{max-height:70px}
+.picture-label{font-size:12px}
+.matching{gap:10px}
+.match-item{font-size:14px;padding:10px 5px}
+.feedback-dock{min-height:88px;padding:10px 12px;gap:8px}
+.feedback-icon{width:34px;height:34px;flex-basis:34px}
+.feedback-title{font-size:13px}
+.feedback-detail{font-size:10px;max-width:180px}
+.check-btn,.continue-btn{min-width:94px;min-height:47px;padding:9px;font-size:11px}
+main{padding:22px 16px 125px}
+.prompt-heading{font-size:25px}
+.explain-bubble{font-size:17px;padding:10px 13px}
+.reward-reveal{gap:10px}
+.reward-reveal img{width:115px;height:125px}
+}
 </style>
 </head>
+
 <body>
-<header class="lesson-hud" aria-label="Lesson progress">
-  <button class="exit-x" onclick="askExit()" aria-label="Exit lesson">×</button>
-  <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-count" id="progressCount">0/8</span></div>
-  <div class="lesson-mark">FLUENTA</div>
+
+<header class="lesson-hud">
+<button class="exit-x" onclick="askExit()">×</button>
+<div class="progress-wrap">
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<span class="progress-count" id="progressCount">0/12</span>
+</div>
+<div class="lesson-mark">FLUENTA</div>
 </header>
+
 <main id="lessonMain">
-  <h1 class="prompt-heading" id="promptHeading">Let's learn your first Korean word!</h1>
-  <p class="prompt-sub" id="promptSub">A tiny step. A real Korean word.</p>
-  <section class="scene" aria-label="Mascot teacher">
-    <div class="mascot-wrap"><img id="mascotImage" class="mascot" src="kai.png" alt="Kai, your Fluenta Korean guide" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="mascot-fallback" id="mascotFallback">KAI</div></div>
-    <div class="speech"><div class="speech-copy" id="speechCopy">Annyeong! Let's learn a useful word together.</div><button class="audio-btn" id="audioButton" onclick="speakCurrent()" aria-label="Hear Korean pronunciation">▶</button></div>
-  </section>
-  <section class="exercise" id="exercise" aria-live="polite"></section>
+<h1 class="prompt-heading" id="promptHeading"></h1>
+<p class="prompt-sub" id="promptSub"></p>
+
+<section class="scene">
+<div class="mascot-wrap">
+
+<!-- KAI'S RIVE ANIMATION -->
+<canvas id="kaiCanvas" class="mascot"></canvas>
+
+<!-- ZURI'S IMAGE -->
+<img id="mascotImage" class="mascot" src="zuri.png"
+alt="Zuri"
+style="display:none"
+onerror="this.style.display='none';document.getElementById('mascotFallback').style.display='flex'">
+
+<div class="mascot-fallback" id="mascotFallback">KAI</div>
+</div>
+
+<div class="speech">
+<div class="speech-copy" id="speechCopy"></div>
+<button class="audio-btn" id="audioButton" onclick="speakCurrent()">▶</button>
+</div>
+</section>
+
+<section class="exercise" id="exercise"></section>
+
+<section class="explain" id="explainBox">
+<button class="explain-head" onclick="toggleExplain()">
+<span>TELL ME WHY</span>
+<span id="explainArrow">＋</span>
+</button>
+<div class="explain-body">
+<p class="explain-intro">Understand the Korean words in your answer.</p>
+<div class="explain-parts" id="explainParts"></div>
+<div class="explain-detail" id="explainDetail">Choose a Korean bubble to learn more.</div>
+</div>
+</section>
 </main>
+
 <footer class="feedback-dock" id="feedbackDock">
-  <div class="feedback-message"><div class="feedback-icon" id="feedbackIcon">✦</div><div><div class="feedback-title" id="feedbackTitle">Ready?</div><div class="feedback-detail" id="feedbackDetail">Choose an answer, then check it.</div></div></div>
-  <div class="dock-actions"><button class="check-btn" id="checkButton" onclick="checkAnswer()" disabled>CHECK</button><button class="continue-btn" id="continueButton" onclick="continueLesson()" hidden>CONTINUE →</button></div>
+<div class="feedback-message">
+<div class="feedback-icon" id="feedbackIcon">✦</div>
+<div>
+<div class="feedback-title" id="feedbackTitle">Ready?</div>
+<div class="feedback-detail" id="feedbackDetail">Choose an answer, then check it.</div>
+</div>
+</div>
+<div class="dock-actions">
+<button class="check-btn" id="checkButton" onclick="checkAnswer()" disabled>CHECK</button>
+<button class="continue-btn" id="continueButton" onclick="continueLesson()" hidden>CONTINUE →</button>
+</div>
 </footer>
-<div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
-  <div class="exit-modal"><div class="exit-symbol">↩</div><h2 id="exitTitle">Are you sure you want to exit?</h2><p>Your progress in this lesson won't be saved. You can come back and try again anytime.</p><div class="modal-actions"><button class="modal-no" onclick="hideExit()">No, keep learning</button><button class="modal-yes" onclick="confirmExit()">Yes, exit</button></div></div>
+
+<div class="modal-backdrop" id="exitModal">
+<div class="exit-modal">
+<h2>Leave this lesson?</h2>
+<p>Your current lesson progress won't be saved. You can come back anytime.</p>
+<div class="modal-actions">
+<button class="modal-no" onclick="hideExit()">Keep learning</button>
+<button class="modal-yes" onclick="confirmExit()">Exit lesson</button>
 </div>
-<div class="completion" id="completionScreen" role="dialog" aria-modal="true">
-  <div class="completion-card"><div class="sparkles">✦ ✧ ✦</div><img class="completion-mascot" src="zuri.png" alt="Zuri celebrating" onerror="this.style.display='none'"><h1>Lesson complete!</h1><p>You learned your first Korean food and drink words and built a polite request. That's real progress!</p><div class="reward-row" aria-label="Lesson rewards">
-    <div class="reward-card xp"><img src="XP.png" alt="XP"><div><div class="reward-amount">+30</div><div class="reward-name">XP</div></div></div>
-    <div class="reward-card feathers"><img src="feather.png" alt="Feather"><div><div class="reward-amount">+5</div><div class="reward-name">Feathers</div></div></div>
-  </div><button class="completion-btn" id="claimRewardsButton" onclick="claimRewards()">CLAIM REWARDS</button></div>
 </div>
+</div>
+
+
+<div class="completion" id="completionScreen">
+<div class="completion-card">
+<img class="completion-mascot" src="mascot-surprised.png" alt="Fluenta celebrating">
+<h1 id="rewardHeading">Lesson complete!</h1>
+<p id="rewardDescription">
+You learned useful Korean café words and how to make a polite request.
+Let's collect your rewards!
+</p>
+<div class="reward-reveal" id="rewardReveal">
+<div style="font-size:22px;font-weight:950;color:#ffc2dc">READY?</div>
+</div>
+<button class="completion-btn" id="claimRewardsButton" onclick="claimRewards()">CLAIM REWARDS</button>
+</div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<!-- Supabase client for saving lesson XP to the leaderboard -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- RIVE WEB RUNTIME -->
+<script src="https://unpkg.com/@rive-app/canvas@2.31.0"></script>
+
 <script>
-const activities = [
- {kind:'learn',mascot:'kai.png',name:'Kai',heading:'Your first Korean word!',sub:"Let's start with something you can ask for in a café.",speech:'물 means water. Listen to the sound, then say it with me.',korean:'물',roman:'mul',meaning:'Water',note:'물 (mul) is the Korean word for water. You will see and hear this word everywhere in Korea.',audio:'물'},
- {kind:'picture',mascot:'zuri.png',name:'Zuri',heading:'Find the water!',sub:'Which picture shows 물 (mul)?',speech:'You just learned 물. Tap the picture that means water!',audio:'물',answer:'water',options:[['🥛','Milk','milk'],['💧','Water','water'],['🍞','Bread','bread']]},
- {kind:'learn',mascot:'kai.png',name:'Kai',heading:'A tasty new word!',sub:"Now let's learn a simple food word.",speech:'빵 means bread. Hear it once, then try saying it.',korean:'빵',roman:'ppang',meaning:'Bread',note:'빵 (ppang) means bread. The first sound is a strong p/b sound. Nice and simple!',audio:'빵'},
- {kind:'picture',mascot:'zuri.png',name:'Zuri',heading:'Which one is 빵?',sub:'Tap the picture that matches the Korean word for bread.',speech:'빵 means bread. Find the bread picture!',audio:'빵',answer:'bread',options:[['🍞','Bread','bread'],['🥛','Milk','milk'],['💧','Water','water']]},
- {kind:'learn',mascot:'kai.png',name:'Kai',heading:'Your first polite request',sub:'One tiny phrase makes your Korean much more useful.',speech:'주세요 means “please give me”. Put it after the thing you want.',korean:'주세요',roman:'juseyo',meaning:'Please give me',note:'In a café, say the item first, then 주세요. For example: 물 주세요 — water, please. This is a polite, natural request.',audio:'주세요'},
- {kind:'choice',mascot:'zuri.png',name:'Zuri',heading:'Choose the polite phrase',sub:'How would you ask for water, please?',speech:'Remember: the thing you want comes first, then 주세요.',audio:'물 주세요',answer:'물 주세요',options:[['주세요 물','Please give me water'],['물 주세요','Water, please'],['빵 물','Bread water']]},
- {kind:'match',mascot:'kai.png',name:'Kai',heading:'Match the words',sub:'Match the two Korean words you have learned.',speech:'You know both words now. Match them to their meanings!',pairs:[['물','Water'],['빵','Bread']]},
- {kind:'build',mascot:'zuri.png',name:'Zuri',heading:'Build your first request!',sub:'Tap the tiles to say “Water, please.”',speech:'You can do it! Put 물 first and 주세요 after it.',audio:'물 주세요',answer:['물','주세요'],tiles:['주세요','빵','물']}
-];
-let step=0, selected=null, selectedTiles=[], matched={}, leftPick=null, done=false, currentFeedback='', rewardsClaimed=false;
-const $=id=>document.getElementById(id);
-function setMascot(file,name){$('mascotImage').style.display='block';$('mascotFallback').style.display='none';$('mascotImage').src=file;$('mascotImage').alt=name+', your Fluenta Korean guide';$('mascotFallback').textContent=name.toUpperCase();}
-function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.82;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>(x.lang||'').toLowerCase().startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}
-function speakCurrent(){const a=activities[step];const text=a.audio||a.korean||'';if(text)speak(text)}
-function updateHud(){const n=step+1;$('progressFill').style.width=((step+1)/activities.length*100)+'%';$('progressCount').textContent=(step+1)+'/'+activities.length;}
-function setDock(mode,title,detail){const d=$('feedbackDock');d.className='feedback-dock'+(mode?' '+mode:'');$('feedbackTitle').textContent=title;$('feedbackDetail').textContent=detail;$('feedbackIcon').textContent=mode==='good'?'✓':mode==='bad'?'!':'✦';$('checkButton').hidden=false;$('continueButton').hidden=true;$('checkButton').disabled=true;}
-function enableCheck(){if(done)return;$('checkButton').disabled=false;}
-function render(){const a=activities[step];done=false;selected=null;selectedTiles=[];matched={};leftPick=null;updateHud();setMascot(a.mascot,a.name);$('promptHeading').textContent=a.heading;$('promptSub').textContent=a.sub;$('speechCopy').innerHTML=a.speech+(a.korean?'<span class="speech-korean">'+a.korean+'</span>':'');$('audioButton').style.visibility=a.audio||a.korean?'visible':'hidden';setDock('', 'Ready?', 'Choose an answer, then check it.');const ex=$('exercise');ex.classList.remove('kick');void ex.offsetWidth;ex.classList.add('kick');
- if(a.kind==='learn'){ex.innerHTML=`<div class="learn-card"><div class="mini-tag">New word · ${step===0?'Water':'Korean phrase'}</div><div class="learn-word">${a.korean}</div><div class="learn-meaning">${a.meaning}</div><button class="audio-btn" style="width:auto;padding:0 16px;margin-top:14px" onclick="speakCurrent()">🔊 Hear it · ${a.roman}</button><p class="learn-note">${a.note}</p></div>`;$('checkButton').textContent='GOT IT';enableCheck();}
- if(a.kind==='picture'){ex.innerHTML=`<div class="picture-grid">${a.options.map((o,i)=>`<button class="picture-option" data-index="${i}" onclick="pickPicture(${i})"><span class="picture-art">${o[0]}</span><span class="picture-label">${o[1]}</span></button>`).join('')}</div>`;$('checkButton').textContent='CHECK';}
- if(a.kind==='choice'){ex.innerHTML=`<div class="choice-list">${a.options.map((o,i)=>`<button class="choice" data-index="${i}" onclick="pickChoice(${i})">${o[0].includes(' ')||o[0].match(/[가-힣]/)?`<span class="choice-korean">${o[0]}</span>`:o[0]}<span style="display:block;color:#9eafb5;font-size:12px;font-weight:600;margin-top:3px">${o[1]}</span></button>`).join('')}</div>`;$('checkButton').textContent='CHECK';}
- if(a.kind==='build'){ex.innerHTML=`<div class="word-bank"><div class="answer-zone" id="answerZone"><span class="answer-placeholder">Your answer goes here…</span></div><div class="bank-tiles">${a.tiles.map((t,i)=>`<button class="tile" id="tile${i}" onclick="tapTile(${i})">${t}</button>`).join('')}</div></div>`;$('checkButton').textContent='CHECK';}
- if(a.kind==='match'){ex.innerHTML=`<div class="matching"><div class="match-column"><h3>Korean</h3>${a.pairs.map((p,i)=>`<button class="match-item" id="left${i}" onclick="chooseMatchLeft(${i})">${p[0]}</button>`).join('')}</div><div class="match-column"><h3>English</h3>${shuffle(a.pairs.map(p=>p[1])).map((v,i)=>`<button class="match-item" id="right${a.pairs.findIndex(p=>p[1]===v)}" onclick="chooseMatchRight(${a.pairs.findIndex(p=>p[1]===v)})">${v}</button>`).join('')}</div></div>`;$('checkButton').textContent='CHECK';}
+// Supabase connection (same project as leaderboard.html)
+const SUPABASE_URL = "https://offvwlcozbmkznyxrvtz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VAd6QJyP3qyfXo0D1xbpMw_VgUDIUYP";
+const fluentaDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ========================================
+// KAI RIVE ANIMATION
+// ========================================
+
+let kaiRive = null;
+
+function loadKaiAnimation(){
+
+const canvas = document.getElementById('kaiCanvas');
+
+if(kaiRive){
+kaiRive.cleanup();
+kaiRive = null;
 }
-function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
-function pickPicture(i){if(done)return;selected=i;document.querySelectorAll('.picture-option').forEach((b,j)=>b.classList.toggle('selected',i===j));enableCheck()}
-function pickChoice(i){if(done)return;selected=i;document.querySelectorAll('.choice').forEach((b,j)=>b.classList.toggle('selected',i===j));enableCheck()}
-function tapTile(i){if(done)return;const a=activities[step];if(selectedTiles.includes(i))return;selectedTiles.push(i);$('tile'+i).classList.add('used');drawAnswer();enableCheck()}
-function drawAnswer(){const a=activities[step];$('answerZone').innerHTML=selectedTiles.length?selectedTiles.map(i=>`<button class="tile" onclick="removeTile(${i})">${a.tiles[i]} ×</button>`).join(''):'<span class="answer-placeholder">Your answer goes here…</span>'}
-function removeTile(i){if(done)return;selectedTiles=selectedTiles.filter(x=>x!==i);$('tile'+i).classList.remove('used');drawAnswer();$('checkButton').disabled=!selectedTiles.length}
-function chooseMatchLeft(i){if(done||matched[i])return;leftPick=i;document.querySelectorAll('[id^="left"]').forEach(b=>b.classList.remove('active'));$('left'+i).classList.add('active');}
-function chooseMatchRight(i){if(done||matched[i])return;if(leftPick===null){setDock('bad','Pick a Korean word first','Choose one word from the left column.');return}const a=activities[step];if(leftPick===i){matched[i]=true;$('left'+i).classList.add('matched');$('right'+i).classList.add('matched');$('left'+i).disabled=true;$('right'+i).disabled=true;leftPick=null;$('left'+i).classList.remove('active');if(Object.keys(matched).length===a.pairs.length){setDock('good','All pairs matched!','Press CHECK to finish this activity.');enableCheck()}}else{setDock('bad','Not quite — try another pair','Look carefully at the meaning and try again.');$('left'+leftPick).classList.remove('active');leftPick=null}}
-function checkAnswer(){if(done)return;const a=activities[step];let correct=false;
- if(a.kind==='learn')correct=true;
- if(a.kind==='picture'&&selected!==null)correct=a.options[selected][2]===a.answer;
- if(a.kind==='choice'&&selected!==null)correct=a.options[selected][0]===a.answer;
- if(a.kind==='build'&&selectedTiles.length)correct=selectedTiles.map(i=>a.tiles[i]).join(' ')===a.answer.join(' ');
- if(a.kind==='match')correct=Object.keys(matched).length===a.pairs.length;
- if(!correct){if(a.kind==='picture'&&selected!==null)document.querySelectorAll('.picture-option')[selected].classList.add('wrong');if(a.kind==='choice'&&selected!==null)document.querySelectorAll('.choice')[selected].classList.add('wrong');setDock('bad','Not quite — try again!','Take another look. You can do this.');playSound('incorrect');return}
- done=true;if(a.kind==='picture')document.querySelectorAll('.picture-option')[selected].classList.add('correct');if(a.kind==='choice')document.querySelectorAll('.choice')[selected].classList.add('correct');setDock('good',step===activities.length-1?'Excellent!':'Correct!','You got it. Keep your streak of learning going.');$('checkButton').hidden=true;$('continueButton').hidden=false;playSound('correct');if(a.audio)speak(a.audio);else if(a.korean)speak(a.korean);
+
+if(!canvas || !window.rive){
+console.error('Rive runtime could not load.');
+return;
 }
-function continueLesson(){
-  if(step < activities.length - 1){
-    step++;
-    render();
-  } else {
-    $('completionScreen').classList.add('show');
-    $('feedbackDock').style.display='none';
-    $('lessonMain').style.display='none';
-    document.querySelector('.lesson-hud').style.display='none';
-    playSound('lesson-complete');
-  }
+
+kaiRive = new rive.Rive({
+src:'Kai-Ball-Spin.riv',
+canvas:canvas,
+autoplay:true,
+
+onLoad:()=>{
+kaiRive.resizeDrawingSurfaceToCanvas();
+},
+
+onLoadError:(error)=>{
+console.error('Kai animation failed to load:',error);
 }
-function playSound(name){
-  const audio = new Audio('sounds/' + name + '.mp3');
-  audio.volume = 0.5;
-  audio.play().catch(error => console.log('Sound could not play:', error));
+});
 
 }
-function claimRewards(){
-  if(rewardsClaimed){returnToLessons();return;}
-  try{
-    const oldXP=Math.max(0,Number(localStorage.getItem('fluentaXP'))||0);
-    const oldFeathers=Math.max(0,Number(localStorage.getItem('fluentaFeathers'))||0);
-    localStorage.setItem('fluentaXP',String(oldXP+30));
-    localStorage.setItem('fluentaFeathers',String(oldFeathers+5));
-    localStorage.setItem('fluenta_lesson_1_complete','yes');
-  }catch(error){
-    alert('Rewards could not be saved on this browser. Please check that site storage is enabled, then try again.');
-    return;
-  }
-  rewardsClaimed=true;
-  const button=$('claimRewardsButton');
-  button.textContent='REWARDS CLAIMED ✓  ·  CONTINUE';
+
+// ========================================
+// LESSON ACTIVITIES
+// ========================================
+
+const activities = [
+
+{
+kind:'learn',mascot:'kai.png',name:'Kai',
+heading:'Your first Korean word!',
+sub:'Let’s start with something you can ask for in a café.',
+speech:'물 means water. Listen to the sound, then say it with me.',
+korean:'물',roman:'mul',meaning:'Water',
+note:'물 (mul) is the Korean word for water. It is one syllable. The final ㄹ sound is a light l sound.',
+audio:'물',
+explain:[['물','mul','물 means water. This is the Korean word for water. It is pronounced as one syllable: mul.']]
+},
+
+{
+kind:'picture',mascot:'zuri.png',name:'Zuri',
+heading:'Find the water!',
+sub:'Which picture shows 물 (mul)?',
+speech:'물 means water. Identify the picture!',
+audio:'물',answer:'water',
+options:[
+['milk.png','Milk','milk'],
+['water.png','Water','water'],
+['bread.png','Bread','bread']
+],
+explain:[['물','mul','물 means water. Look for the picture of water, not milk or bread.']]
+},
+
+{
+kind:'learn',mascot:'kai.png',name:'Kai',
+heading:'A tasty new word!',
+sub:'Now let’s learn a simple food word.',
+speech:'빵 means bread. Hear it once, then try saying it.',
+korean:'빵',roman:'ppang',meaning:'Bread',
+note:'빵 (ppang) means bread. The first sound is a tense ㅃ sound. Listen carefully to the double consonant.',
+audio:'빵',
+explain:[['빵','ppang','빵 means bread. It starts with ㅃ, a tense p sound, and ends with ng.']]
+},
+
+{
+kind:'picture',mascot:'zuri.png',name:'Zuri',
+heading:'Which one is 빵?',
+sub:'Tap the picture that matches the Korean word for bread.',
+speech:'빵 means bread. Find the bread picture!',
+audio:'빵',answer:'bread',
+options:[
+['bread.png','Bread','bread'],
+['milk.png','Milk','milk'],
+['water.png','Water','water']
+],
+explain:[['빵','ppang','빵 means bread. Choose the bread picture. The other pictures show milk and water.']]
+},
+
+{
+kind:'learn',mascot:'kai.png',name:'Kai',
+heading:'Your first polite request',
+sub:'One tiny phrase makes your Korean much more useful.',
+speech:'주세요 means “please give me”. Put it after the thing you want.',
+korean:'주세요',roman:'ju-se-yo',meaning:'Please give me',
+note:'주세요 is a polite expression used when asking for something. Put the item first, then 주세요.',
+audio:'주세요',
+explain:[
+['주','ju','The first syllable of 주세요.'],
+['세','se','The middle syllable.'],
+['요','yo','The final syllable. Together, 주세요 is a polite way to ask for something.']
+]
+},
+
+{
+kind:'learn',mascot:'kai.png',name:'Kai',
+heading:'A café favourite!',
+sub:'Let’s learn how to say coffee.',
+speech:'커피 means coffee. Listen and repeat!',
+korean:'커피',roman:'keo-pi',meaning:'Coffee',
+note:'커피 is a Korean loanword for coffee. It has two syllables: 커 + 피.',
+audio:'커피',
+explain:[
+['커','keo','The first syllable in 커피.'],
+['피','pi','The second syllable. 커피 means coffee.']
+]
+},
+
+{
+kind:'picture',mascot:'zuri.png',name:'Zuri',
+heading:'Find the coffee!',
+sub:'Which picture matches 커피?',
+speech:'커피 means coffee. Choose the coffee picture.',
+audio:'커피',answer:'coffee',
+options:[
+['water.png','Water','water'],
+['coffee.png','Coffee','coffee'],
+['bread.png','Bread','bread']
+],
+explain:[['커피','keo-pi','커피 means coffee. It has two syllables: 커 and 피.']]
+},
+
+{
+kind:'learn',mascot:'kai.png',name:'Kai',
+heading:'Another café word!',
+sub:'This time, something warm to drink.',
+speech:'차 means tea. It is a very short word!',
+korean:'차',roman:'cha',meaning:'Tea',
+note:'차 means tea. It is one syllable. The ㅊ sound is similar to a light ch sound.',
+audio:'차',
+explain:[['차','cha','차 means tea. It is one syllable, pronounced cha.']]
+},
+
+{
+kind:'match',mascot:'zuri.png',name:'Zuri',
+heading:'Match the Korean words',
+sub:'Connect each Korean word to its English meaning.',
+speech:'You have learned these words. Match each one to its meaning!',
+pairs:[
+['물','Water'],
+['빵','Bread'],
+['커피','Coffee'],
+['차','Tea']
+],
+explain:[
+['물','mul','Water.'],
+['빵','ppang','Bread.'],
+['커피','keo-pi','Coffee.'],
+['차','cha','Tea.']
+]
+},
+
+{
+kind:'learn',mascot:'kai.png',name:'Kai',
+heading:'Something sweet!',
+sub:'Let’s add cake to your café vocabulary.',
+speech:'케이크 means cake. Listen to all three syllables.',
+korean:'케이크',roman:'ke-i-keu',meaning:'Cake',
+note:'케이크 is borrowed from the English word “cake”. Korean writes it in three syllable blocks.',
+audio:'케이크',
+explain:[
+['케','ke','The first syllable.'],
+['이','i','The second syllable.'],
+['크','keu','The final syllable. Together, 케이크 means cake.']
+]
+},
+
+{
+kind:'build',mascot:'zuri.png',name:'Zuri',
+heading:'Order coffee politely',
+sub:'How do you say “Coffee, please”?',
+speech:'Put the item first, then 주세요. Which answer sounds right?',
+audio:'커피 주세요',
+answer:'커피 주세요',
+tiles:['케이크','주세요','커피','산'],
+explain:[
+['커피','keo-pi','커피 means coffee. It is the item you are asking for.'],
+['주세요','ju-se-yo','주세요 is the polite “please give me” expression.'],
+['커피 주세요','keo-pi ju-se-yo','Together, 커피 주세요 means “Coffee, please.” The item comes before 주세요.']
+]
+},
+
+{
+kind:'build',mascot:'kai.png',name:'Kai',
+heading:'Build your café request!',
+sub:'Tap the tiles to say “Water, please.”',
+speech:'You can do it! Put 물 first and 주세요 after it.',
+audio:'물 주세요',
+answer:['물','주세요'],
+tiles:['주세요','빵','물'],
+explain:[
+['물','mul','Start with the item you want: 물 means water.'],
+['주세요','ju-se-yo','Add 주세요 after the item to make a polite request.'],
+['물 주세요','mul ju-se-yo','물 주세요 means “Water, please!” The natural order is item + 주세요.']
+]
 }
-function askExit(){$('exitModal').classList.add('show')}
-function hideExit(){$('exitModal').classList.remove('show')}
-function confirmExit(){hideExit();window.location.href='lessons.html'}
-function returnToLessons(){window.location.href='lessons.html'}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('exitModal').classList.contains('show')?hideExit():askExit()}});
-$('exitModal').addEventListener('click',e=>{if(e.target===$('exitModal'))hideExit()});
+
+];
+
+let step=0;
+let selected=null;
+let selectedTiles=[];
+let matched={};
+let leftPick=null;
+let done=false;
+let rewardStage=0;
+let wrongAttempt=false;
+
+const $=id=>document.getElementById(id);
+
+// ========================================
+// CHARACTER SWITCHING
+// ========================================
+
+function setMascot(file,name){
+
+const canvas=$('kaiCanvas');
+const image=$('mascotImage');
+const fallback=$('mascotFallback');
+
+if(name==='Kai'){
+
+image.style.display='none';
+fallback.style.display='none';
+canvas.style.display='block';
+
+loadKaiAnimation();
+
+}else{
+
+if(kaiRive){
+kaiRive.cleanup();
+kaiRive=null;
+}
+
+canvas.style.display='none';
+image.style.display='block';
+fallback.style.display='none';
+
+image.src=file;
+image.alt=name+', your Fluenta guide';
+
+}
+
+fallback.textContent=name.toUpperCase();
+
+}
+
+// ========================================
+// AUDIO
+// ========================================
+
+function speak(text){
+
+if(!('speechSynthesis' in window))return;
+
+window.speechSynthesis.cancel();
+
+const u=new SpeechSynthesisUtterance(text);
+u.lang='ko-KR';
+u.rate=.82;
+u.pitch=1;
+
+const v=speechSynthesis.getVoices().find(
+x=>(x.lang||'').toLowerCase().startsWith('ko')
+);
+
+if(v)u.voice=v;
+
+speechSynthesis.speak(u);
+
+}
+
+function speakCurrent(){
+
+const a=activities[step];
+
+if(a.audio)speak(a.audio);
+
+}
+
+function playSound(name){
+
+const audio=new Audio('sounds/'+name+'.mp3');
+audio.volume=.55;
+audio.play().catch(()=>{});
+
+}
+
+// ========================================
+// PROGRESS
+// ========================================
+
+function updateHud(){
+
+$('progressFill').style.width=
+((step+1)/activities.length*100)+'%';
+
+$('progressCount').textContent=
+(step+1)+'/'+activities.length;
+
+}
+
+function setDock(mode,title,detail){
+
+const d=$('feedbackDock');
+
+d.className='feedback-dock'+(mode?' '+mode:'');
+
+$('feedbackTitle').textContent=title;
+$('feedbackDetail').textContent=detail;
+
+$('feedbackIcon').textContent=
+mode==='good'?'✓':mode==='bad'?'!':'✦';
+
+$('checkButton').hidden=false;
+$('continueButton').hidden=true;
+$('checkButton').disabled=true;
+
+$('continueButton').classList.remove('bad-next');
+
+}
+
+function enableCheck(){
+$('checkButton').disabled=false;
+}
+
+// ========================================
+// RENDER LESSON
+// ========================================
+
+function render(){
+
+const a=activities[step];
+
+done=false;
+selected=null;
+selectedTiles=[];
+matched={};
+leftPick=null;
+wrongAttempt=false;
+
+updateHud();
+setMascot(a.mascot,a.name);
+
+$('promptHeading').textContent=a.heading;
+$('promptSub').textContent=a.sub;
+
+$('speechCopy').innerHTML=
+a.speech+
+(a.korean?'<span class="speech-korean">'+a.korean+'</span>':'');
+
+$('audioButton').style.visibility=a.audio?'visible':'hidden';
+
+$('checkButton').textContent=
+a.kind==='learn'?'GOT IT':'CHECK';
+
+setDock('','Ready?','Choose an answer, then check it.');
+
+$('explainBox').classList.remove('open');
+$('explainArrow').textContent='＋';
+
+renderExplanation(a);
+
+const ex=$('exercise');
+ex.innerHTML='';
+
+if(a.kind==='learn'){
+
+ex.innerHTML=`
+<div class="learn-card">
+<div class="mini-tag">NEW WORD</div>
+<div class="learn-word">${a.korean}</div>
+<div class="learn-meaning">${a.meaning}</div>
+<button class="audio-btn" style="width:auto;padding:0 16px;margin-top:14px"
+onclick="speakCurrent()">▶ Hear it · ${a.roman}</button>
+<p class="learn-note">${a.note}</p>
+</div>`;
+
+enableCheck();
+
+}
+
+if(a.kind==='picture'){
+
+ex.innerHTML=`
+<div class="picture-grid">
+${a.options.map((o,i)=>`
+<button class="picture-option" onclick="pickPicture(${i})">
+<span class="picture-art">
+<img src="${o[0]}" alt="${o[1]}"
+onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+<span class="picture-fallback">${o[1]} picture goes here</span>
+</span>
+<span class="picture-label">${o[1]}</span>
+</button>
+`).join('')}
+</div>`;
+
+}
+
+if(a.kind==='build'){
+
+ex.innerHTML=`
+<div class="word-bank">
+<p class="build-instruction">
+Tap the tiles in the order you want them to appear.
+</p>
+<div class="answer-zone" id="answerZone">
+<span class="answer-placeholder">Your answer goes here…</span>
+</div>
+<div class="bank-tiles" id="bankTiles">
+${a.tiles.map((t,i)=>`
+<button class="tile" id="tile${i}"
+onclick="tapTile(${i})">${t}</button>
+`).join('')}
+</div>
+</div>`;
+
+}
+
+if(a.kind==='match'){
+
+const shuffled=shuffle(a.pairs.map(p=>p[1]));
+
+ex.innerHTML=`
+<div class="matching">
+<div class="match-column">
+<h3>KOREAN</h3>
+${a.pairs.map((p,i)=>`
+<button class="match-item" id="left${i}"
+onclick="chooseMatchLeft(${i})">${p[0]}</button>
+`).join('')}
+</div>
+<div class="match-column">
+<h3>ENGLISH</h3>
+${shuffled.map(v=>{
+const i=a.pairs.findIndex(p=>p[1]===v);
+return `
+<button class="match-item" id="right${i}"
+onclick="chooseMatchRight(${i})">${v}</button>`;
+}).join('')}
+</div>
+</div>`;
+
+}
+
+}
+
+function shuffle(a){
+return [...a].sort(()=>Math.random()-.5);
+}
+
+// ========================================
+// EXPLANATIONS
+// ========================================
+
+function renderExplanation(a){
+
+$('explainParts').innerHTML=a.explain.map((p,i)=>`
+<button class="explain-bubble" onclick="showExplain(${i})">
+${p[0]}
+</button>
+`).join('');
+
+$('explainDetail').textContent=
+'Choose a Korean bubble to see its explanation.';
+
+}
+
+function toggleExplain(){
+
+$('explainBox').classList.toggle('open');
+
+$('explainArrow').textContent=
+$('explainBox').classList.contains('open')?'−':'＋';
+
+}
+
+function showExplain(i){
+
+const p=activities[step].explain[i];
+
+document.querySelectorAll('.explain-bubble').forEach((b,j)=>{
+b.classList.toggle('active',i===j);
+});
+
+$('explainDetail').innerHTML=
+'<strong>'+p[0]+' · '+p[1]+'</strong><br>'+p[2];
+
+}
+
+function openWhy(){
+
+$('explainBox').classList.add('open');
+$('explainArrow').textContent='−';
+
+const a=activities[step];
+
+if(a.explain.length===1){
+showExplain(0);
+}else{
+$('explainDetail').textContent=
+'Explore each Korean word above to understand your answer.';
+}
+
+}
+
+// ========================================
+// PICTURE ACTIVITIES
+// ========================================
+
+function pickPicture(i){
+
+if(done)return;
+
+selected=i;
+
+document.querySelectorAll('.picture-option').forEach((b,j)=>{
+b.classList.toggle('selected',i===j);
+});
+
+enableCheck();
+
+}
+
+// ========================================
+// WORD BUILDING
+// ========================================
+
+function tapTile(i){
+
+if(done)return;
+if(selectedTiles.includes(i))return;
+
+selectedTiles.push(i);
+
+$('tile'+i).classList.add('used');
+
+drawAnswer();
+
+enableCheck();
+
+}
+
+function drawAnswer(){
+
+const a=activities[step];
+const zone=$('answerZone');
+
+if(!selectedTiles.length){
+
+zone.innerHTML=
+'<span class="answer-placeholder">Your answer goes here…</span>';
+
+}else{
+
+zone.innerHTML=selectedTiles.map(i=>`
+<button class="tile answer-tile"
+onclick="removeTile(${i})">
+${a.tiles[i]} ×
+</button>
+`).join('');
+
+}
+
+}
+
+function removeTile(i){
+
+if(done)return;
+
+selectedTiles=selectedTiles.filter(x=>x!==i);
+
+$('tile'+i).classList.remove('used');
+
+drawAnswer();
+
+$('checkButton').disabled=!selectedTiles.length;
+
+}
+
+// ========================================
+// MATCHING
+// ========================================
+
+function chooseMatchLeft(i){
+
+if(done||matched[i])return;
+
+leftPick=i;
+
+document.querySelectorAll('[id^="left"]').forEach(b=>{
+b.classList.remove('active');
+});
+
+$('left'+i).classList.add('active');
+
+}
+
+function chooseMatchRight(i){
+
+if(done||matched[i])return;
+
+if(leftPick===null){
+
+setDock('bad','Choose a Korean word first',
+'Pick a word from the left column.');
+
+return;
+
+}
+
+const a=activities[step];
+
+if(leftPick===i){
+
+matched[i]=true;
+
+$('left'+i).classList.add('matched');
+$('right'+i).classList.add('matched');
+
+$('left'+i).disabled=true;
+$('right'+i).disabled=true;
+
+leftPick=null;
+
+if(Object.keys(matched).length===a.pairs.length){
+
+setDock('','All pairs matched!',
+'Press CHECK to finish this activity.');
+
+enableCheck();
+
+}
+
+}else{
+
+setDock('bad','Not that match!',
+'Try connecting that Korean word to another English meaning.');
+
+$('left'+leftPick).classList.remove('active');
+
+leftPick=null;
+
+}
+
+}
+
+// ========================================
+// ANSWER CHECKING
+// ========================================
+
+function answerExplanation(a){
+return a.explain.map(p=>p[2]).join(' ');
+}
+
+function checkAnswer(){
+
+if(done)return;
+
+const a=activities[step];
+let correct=false;
+
+if(a.kind==='learn'){
+correct=true;
+}
+
+if(a.kind==='picture'&&selected!==null){
+correct=a.options[selected][2]===a.answer;
+}
+
+if(a.kind==='build'&&selectedTiles.length){
+
+const chosen=selectedTiles.map(i=>a.tiles[i]);
+
+const expected=Array.isArray(a.answer)
+?a.answer
+:a.answer.split(' ');
+
+correct=JSON.stringify(chosen)===JSON.stringify(expected);
+
+}
+
+if(a.kind==='match'){
+correct=Object.keys(matched).length===a.pairs.length;
+}
+
+if(!correct){
+
+if(a.kind==='picture'&&selected!==null){
+
+document.querySelectorAll('.picture-option')[selected]
+.classList.add('wrong');
+
+}
+
+if(a.kind==='build'&&!selectedTiles.length){
+
+setDock('bad','Build your answer first',
+'Tap the word tiles to make your Korean sentence.');
+
+return;
+
+}
+
+if(a.kind==='match'&&Object.keys(matched).length!==a.pairs.length){
+
+setDock('bad','Keep matching!',
+'Connect all four Korean words to their English meanings first.');
+
+return;
+
+}
+
+wrongAttempt=true;
+
+setDock(
+'bad',
+'Not quite — TELL ME WHY!',
+'Here is the correct answer: '+answerExplanation(a)
+);
+
+openWhy();
+
+$('checkButton').hidden=true;
+$('continueButton').hidden=false;
+$('continueButton').textContent='CONTINUE →';
+$('continueButton').classList.add('bad-next');
+
+playSound('incorrect');
+
+return;
+
+}
+
+done=true;
+
+if(a.kind==='picture'){
+
+document.querySelectorAll('.picture-option')[selected]
+.classList.add('correct');
+
+}
+
+setDock(
+'good',
+'CORRECT! AMAZING!',
+'WHY? '+answerExplanation(a)
+);
+
+openWhy();
+
+$('checkButton').hidden=true;
+$('continueButton').hidden=false;
+$('continueButton').textContent='CONTINUE →';
+$('continueButton').classList.remove('bad-next');
+
+playSound('correct');
+
+launchConfetti(55);
+
+if(a.audio)speak(a.audio);
+
+
+
+}
+
+// ========================================
+function continueLesson(){
+
+wrongAttempt=false;
+goNext();
+
+}
+
+function goNext(){
+
+if(step<activities.length-1){
+
+step++;
 render();
+
+}else{
+
+$('completionScreen').classList.add('show');
+$('feedbackDock').style.display='none';
+$('lessonMain').style.display='none';
+document.querySelector('.lesson-hud').style.display='none';
+
+playSound('lesson-complete');
+
+launchConfetti(120);
+
+}
+
+}
+
+// ========================================
+// CONFETTI
+// ========================================
+
+function launchConfetti(count){
+
+const host=$('confetti');
+
+host.innerHTML='';
+
+const colors=[
+'#ed4c8d','#258cff','#ff777e',
+'#a8ed42','#ffd65a','#ffffff'
+];
+
+for(let i=0;i<count;i++){
+
+const p=document.createElement('i');
+
+p.className='confetti-piece';
+
+p.style.left=Math.random()*100+'%';
+p.style.background=colors[i%colors.length];
+
+p.style.setProperty(
+'--fall',(1.8+Math.random()*2.2)+'s'
+);
+
+p.style.setProperty(
+'--drift',((Math.random()-.5)*220)+'px'
+);
+
+p.style.setProperty(
+'--rot',(Math.random()*180)+'deg'
+);
+
+p.style.animationDelay=(Math.random()*.5)+'s';
+
+host.appendChild(p);
+
+}
+
+setTimeout(()=>host.innerHTML='',4800);
+
+}
+
+// ========================================
+// LESSON REWARDS
+// ========================================
+
+async function claimRewards(){
+
+if(rewardStage===0){
+
+const claimButton = $('claimRewardsButton');
+claimButton.disabled = true;
+claimButton.textContent = 'SAVING...';
+
+try{
+  const { data: sessionData, error: sessionError } =
+    await fluentaDB.auth.getSession();
+
+  if(sessionError) throw sessionError;
+  if(!sessionData.session){
+    throw new Error('Please sign in to your Fluenta account before claiming XP.');
+  }
+
+  // This server-side function awards Lesson 1 XP only once per account.
+  const { data: xpAwarded, error: awardError } = await fluentaDB.rpc(
+    'award_lesson_xp',
+    { p_lesson_id: 'lesson-1', p_xp: 30 }
+  );
+  if(awardError) throw awardError;
+
+  const already =
+    localStorage.getItem('fluenta_lesson_1_complete') === 'yes';
+
+  // Preserve the existing local XP and feather counters.
+  if(!already){
+    const xp = Math.max(0, Number(localStorage.getItem('fluentaXP')) || 0);
+    const feathers = Math.max(0, Number(localStorage.getItem('fluentaFeathers')) || 0);
+    if(xpAwarded === true){
+      localStorage.setItem('fluentaXP', String(xp + 30));
+    }
+    localStorage.setItem('fluentaFeathers', String(feathers + 5));
+    localStorage.setItem('fluenta_lesson_1_complete', 'yes');
+  }
+
+}catch(e){
+  console.error('Lesson 1 reward save failed:', e);
+  alert('Your XP could not be saved to the leaderboard. Please check that you are signed in and try again.\n\n' + (e.message || 'Unknown error'));
+  claimButton.disabled = false;
+  claimButton.textContent = 'CLAIM REWARDS';
+  return;
+}
+
+claimButton.disabled = false;
+rewardStage=1;
+$('rewardHeading').textContent='FEATHER COLLECTED!';
+$('rewardDescription').textContent='Your first reward! You earned five beautiful feathers.';
+$('rewardReveal').innerHTML=`
+<img src="feather.png" alt="Fluenta feather reward">
+<div>
+<div class="reward-number">+5</div>
+<div class="reward-label">FEATHERS</div>
+</div>
+`;
+$('claimRewardsButton').textContent='CONTINUE →';
+launchConfetti(130);
+playSound('reward');
+return;
+
+}
+
+if(rewardStage===1){
+  rewardStage=2;
+  $('rewardHeading').textContent='XP UNLOCKED!';
+  $('rewardDescription').textContent='Another reward for your hard work. You earned 30 XP!';
+  $('rewardReveal').innerHTML=`
+<img src="XP.png" alt="XP reward">
+<div>
+<div class="reward-number xp-number">+30</div>
+<div class="reward-label">XP</div>
+</div>
+`;
+  $('claimRewardsButton').textContent='FINISH LESSON →';
+  launchConfetti(130);
+  playSound('reward');
+  return;
+}
+
+returnToLessons();
+
+}
+
+// ========================================
+// EXIT
+// ========================================
+
+function askExit(){
+$('exitModal').classList.add('show');
+}
+
+function hideExit(){
+$('exitModal').classList.remove('show');
+}
+
+function confirmExit(){
+
+hideExit();
+
+if(kaiRive){
+kaiRive.cleanup();
+kaiRive=null;
+}
+
+window.location.href='lessons.html';
+
+}
+
+function returnToLessons(){
+
+if(kaiRive){
+kaiRive.cleanup();
+kaiRive=null;
+}
+
+window.location.href='lessons.html';
+
+}
+
+// ========================================
+// KEYBOARD
+// ========================================
+
+document.addEventListener('keydown',e=>{
+
+if(e.key==='Escape'){
+
+$('exitModal').classList.contains('show')
+?hideExit()
+:askExit();
+
+}
+
+});
+
+$('exitModal').addEventListener('click',e=>{
+
+if(e.target===$('exitModal'))hideExit();
+
+});
+
+// ========================================
+// START LESSON
+// ========================================
+
+render();
+
 </script>
 </body>
 </html>
