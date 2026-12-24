@@ -3,461 +3,628 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100e0a">
-<title>Fluenta — Leaderboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090e">
+<title>Leaderboard | Fluenta</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --bg:#100e0a;
-  --panel:#1d1a13;
-  --gold:#ffd45e;
-  --gold2:#f3a923;
+:root {
+  --bg:#09090e;
+  --panel:#14141d;
+  --panel2:#1b1b26;
   --pink:#ed4c8d;
-  --muted:#aaa49a;
+  --pink2:#ff80b1;
+  --text:#fff;
+  --muted:#9999aa;
+  --gold:#ffd36a;
+  --silver:#dce2ee;
+  --bronze:#d99b76;
+  --green:#54e39a;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:
-  radial-gradient(ellipse at 50% 0%,#493515 0%,#17130d 38%,#100e0a 75%);
-  color:white;font-family:Arial,sans-serif;
-  min-height:100vh;padding-bottom:90px;overflow-x:hidden;
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:
-  radial-gradient(circle,#ffdf83 1px,transparent 2px),
-  radial-gradient(circle,#eeb746 1px,transparent 2px);
-  background-size:95px 95px,137px 137px;
-  background-position:0 0,45px 35px;
-  opacity:.18;animation:starDrift 18s linear infinite;
+
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -15%,#ed4c8d27,transparent 48%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  padding-bottom:95px;
 }
-@keyframes starDrift{
-  from{background-position:0 0,45px 35px}
-  to{background-position:95px 190px,182px 172px}
+
+/* NAVIGATION */
+
+header {
+  height:72px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ffffff10;
+  background:#09090ee8;
+  backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:20;
 }
-header{
-  position:relative;z-index:2;padding:20px 6%;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid #51401e;background:#15120dcc;
-  backdrop-filter:blur(12px);
+
+.logo {
+  color:var(--pink);
+  font-size:27px;
+  font-weight:950;
+  letter-spacing:-1px;
+  text-decoration:none;
 }
-.brand{font-size:24px;font-weight:900;color:#ff75a9}
-.back{
-  text-decoration:none;color:white;background:#29251c;
-  border:1px solid #66512a;padding:10px 15px;border-radius:12px;
+
+.logo span { color:white; }
+
+.home {
+  text-decoration:none;
+  color:white;
+  background:#1c1c27;
+  border:1px solid #333340;
+  padding:10px 17px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* MAIN */
+
+main {
+  width:min(950px,92%);
+  margin:auto;
+  padding-top:45px;
+}
+
+.hero {
+  text-align:center;
+}
+
+.tag {
+  display:inline-block;
+  padding:8px 15px;
+  border-radius:50px;
+  border:1px solid #ed4c8d55;
+  background:#ed4c8d13;
+  color:var(--pink2);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(38px,7vw,65px);
+  letter-spacing:-3px;
+  font-weight:950;
+  margin:18px 0 10px;
+}
+
+h1 span { color:var(--pink); }
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* PERSONAL STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:35px 0;
+}
+
+.stat {
+  background:linear-gradient(145deg,#20202c,#12121a);
+  border:1px solid #ffffff12;
+  border-radius:19px;
+  padding:19px;
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  margin-top:8px;
+  font-weight:950;
+}
+
+.pink { color:var(--pink2); }
+
+/* SECTION TITLES */
+
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:38px 2px 17px;
+}
+
+.section-title h2 {
+  font-size:19px;
+  font-weight:950;
+  letter-spacing:-.5px;
+}
+
+.live {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--green);
+  font-size:11px;
+  font-weight:800;
+}
+
+.live-dot {
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green);
+}
+
+/* PODIUM */
+
+.podium {
+  display:grid;
+  grid-template-columns:1fr 1.12fr 1fr;
+  align-items:end;
+  gap:12px;
+}
+
+.podium-card {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:22px 10px;
+  border:1px solid #ffffff14;
+  border-radius:23px;
+  background:linear-gradient(160deg,#242431,#14141d);
+  animation:rise .65s ease both;
+}
+
+.podium-card:nth-child(2) { animation-delay:.12s; }
+.podium-card:nth-child(3) { animation-delay:.24s; }
+
+.podium-card.first {
+  min-height:250px;
+  border-color:#ffd36a70;
+  background:radial-gradient(ellipse at top,#ffd36a20,transparent 65%),#1c1b20;
+}
+
+.podium-card.second { min-height:215px; }
+.podium-card.third { min-height:195px; }
+
+@keyframes rise {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.medal {
+  font-size:26px;
+  margin-bottom:13px;
+}
+
+.avatar {
+  width:65px;
+  height:65px;
+  border-radius:21px;
+  object-fit:cover;
+  display:block;
+  margin:0 auto 12px;
+  background:#30303c;
+  border:2px solid #555;
+}
+
+.first .avatar {
+  width:82px;
+  height:82px;
+  border-color:var(--gold);
+}
+
+.second .avatar { border-color:var(--silver); }
+.third .avatar { border-color:var(--bronze); }
+
+.podium-name {
+  font-size:13px;
+  font-weight:950;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.podium-xp {
+  margin-top:7px;
+  font-size:12px;
+  font-weight:950;
+  color:var(--pink2);
+}
+
+.first .podium-xp { color:var(--gold); }
+
+.place {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:900;
+  margin-top:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.you {
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 9px;
+  border-radius:50px;
+  color:var(--pink2);
+  background:#ed4c8d20;
+  font-size:9px;
+  font-weight:950;
+}
+
+/* LEADERBOARD LIST */
+
+.board {
+  background:var(--panel);
+  border:1px solid #ffffff13;
+  border-radius:22px;
+  overflow:hidden;
+}
+
+.board-header {
+  padding:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #ffffff10;
+}
+
+.board-header strong {
+  font-size:14px;
+}
+
+.tools {
+  display:flex;
+  gap:8px;
+}
+
+#search {
+  width:175px;
+  padding:10px 12px;
+  background:#0c0c13;
+  border:1px solid #353541;
+  color:white;
+  border-radius:11px;
+  outline:none;
+  font-size:12px;
+}
+
+#search:focus { border-color:var(--pink); }
+
+#refresh {
+  border:0;
+  background:var(--pink);
+  color:white;
+  padding:10px 14px;
+  border-radius:11px;
+  font-size:11px;
+  font-weight:950;
+  cursor:pointer;
+}
+
+#refresh:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.player {
+  display:grid;
+  grid-template-columns:35px 46px minmax(0,1fr) auto;
+  align-items:center;
+  gap:13px;
+  padding:14px 18px;
+  border-bottom:1px solid #ffffff09;
+  transition:.2s;
+}
+
+.player:hover { background:#ffffff08; }
+
+.player.me {
+  background:linear-gradient(90deg,#ed4c8d20,#ed4c8d05);
+  box-shadow:inset 3px 0 var(--pink);
+}
+
+.rank {
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:950;
+}
+
+.player-avatar {
+  position:relative;
+  width:46px;
+  height:46px;
+}
+
+.player-avatar img,
+.initial {
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  object-fit:cover;
+  background:#30303b;
+  border:1px solid #444451;
+}
+
+.initial {
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:17px;
+  font-weight:950;
+}
+
+.online-dot {
+  position:absolute;
+  width:12px;
+  height:12px;
+  right:-2px;
+  bottom:-2px;
+  border:2px solid var(--panel);
+  border-radius:50%;
+  background:#737380;
+}
+
+.online-dot.online {
+  background:var(--green);
+  box-shadow:0 0 10px #54e39a99;
+}
+
+.player-info { min-width:0; }
+
+.player-name {
+  font-size:13px;
+  font-weight:950;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.player-status {
+  margin-top:5px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.player-status.online-text { color:var(--green); }
+
+.xp {
+  color:var(--pink2);
+  font-size:13px;
+  font-weight:950;
+  white-space:nowrap;
+}
+
+.message {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.empty {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
   font-size:13px;
 }
-main{position:relative;z-index:1;width:min(720px,93%);margin:25px auto}
-.heading{text-align:center;margin:25px 0 28px}
-.crown{
-  font-size:46px;display:inline-block;
-  filter:drop-shadow(0 0 14px #ffc94d);
-  animation:crownFloat 2.5s ease-in-out infinite;
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:30;
+  display:flex;
+  justify-content:center;
+  gap:clamp(25px,7vw,70px);
+  padding:13px 10px calc(13px + env(safe-area-inset-bottom));
+  background:#12121beF;
+  backdrop-filter:blur(18px);
+  border-top:1px solid #ffffff12;
 }
-@keyframes crownFloat{50%{transform:translateY(-8px) rotate(4deg)}}
-h1{
-  font-size:34px;margin:8px 0;
-  background:linear-gradient(90deg,#fff1a8,#ffc343,#fff1a8);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 25px #ffbd4240;
+
+.nav-item {
+  width:43px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  color:#777786;
+  text-decoration:none;
+  border-radius:13px;
 }
-.subtitle{color:#c3b9a5;font-size:13px;line-height:1.6}
-.gold-line{
-  width:115px;height:3px;margin:15px auto;
-  background:linear-gradient(90deg,transparent,#ffd45e,transparent);
-  box-shadow:0 0 14px #ffd45e;
+
+.nav-item.active {
+  color:var(--pink);
+  background:#ed4c8d19;
 }
-.champion{
-  position:relative;overflow:hidden;text-align:center;
-  border:1px solid #c89536;border-radius:25px;padding:25px 18px;
-  background:linear-gradient(145deg,#493718,#292014 52%,#17140f);
-  box-shadow:0 0 20px #e8a92d25,0 0 55px #d9951a16;
-  margin:25px 0;
+
+.nav-item svg {
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-.champion:before,.champion:after{
-  content:"";position:absolute;width:180px;height:180px;
-  border-radius:50%;filter:blur(50px);pointer-events:none;
-  background:#ffca52;opacity:.15;
-  animation:glowMove 5s ease-in-out infinite alternate;
+
+.footer {
+  text-align:center;
+  color:#777786;
+  font-size:10px;
+  margin-top:20px;
 }
-.champion:before{top:-100px;left:-60px}
-.champion:after{bottom:-120px;right:-60px;animation-delay:1s}
-@keyframes glowMove{to{transform:translate(55px,35px);opacity:.35}}
-.champion-content{position:relative;z-index:1}
-.champion-label{
-  color:#ffdc81;font-size:12px;font-weight:900;
-  letter-spacing:3px;
+
+@media(max-width:600px) {
+  main { padding-top:32px; }
+  .stats { gap:8px; }
+  .stat { padding:13px 10px; }
+  .stat strong { font-size:20px; }
+  .stat small { font-size:9px; }
+  .podium { gap:7px; }
+  .podium-card { padding:17px 6px; }
+  .podium-card.first { min-height:225px; }
+  .podium-card.second { min-height:195px; }
+  .podium-card.third { min-height:180px; }
+  .avatar { width:53px; height:53px; border-radius:17px; }
+  .first .avatar { width:67px; height:67px; }
+  .podium-name { font-size:11px; }
+  .podium-xp { font-size:10px; }
+  .player { grid-template-columns:25px 40px minmax(0,1fr) auto; gap:9px; padding:12px 10px; }
+  .player-avatar,.player-avatar img,.initial { width:40px; height:40px; }
+  .player-name { font-size:12px; }
+  .xp { font-size:11px; }
+  .board-header { padding:13px 10px; }
+  .board-header strong { font-size:12px; }
+  #search { width:115px; }
+  #refresh { padding:10px; }
 }
-.champion-crown{
-  font-size:48px;margin:10px 0;
-  filter:drop-shadow(0 0 15px #ffd45e);
-}
-.champion-avatar{
-  width:85px;height:85px;border-radius:50%;object-fit:cover;
-  border:3px solid #ffda73;padding:3px;
-  background:#352819;box-shadow:0 0 22px #ffc84d80;
-}
-.champion-name{
-  font-size:23px;font-weight:900;margin:12px 0 5px;
-  color:#fff0bd;
-}
-.champion-xp{color:#ffdb79;font-size:15px;font-weight:900}
-.champion-message{color:#d6c6a5;font-size:12px;margin-top:12px}
-.reward{
-  position:relative;overflow:hidden;
-  background:linear-gradient(110deg,#332817,#201b13);
-  border:1px solid #80602b;border-radius:19px;
-  padding:19px;margin:22px 0;
-}
-.reward:after{
-  content:"";position:absolute;top:-80%;left:-40%;
-  width:35%;height:260%;
-  background:linear-gradient(90deg,transparent,#fff2b21c,transparent);
-  transform:rotate(25deg);animation:shine 5s linear infinite;
-}
-@keyframes shine{
-  from{left:-50%}to{left:140%}
-}
-.reward-title{color:#ffdb77;font-size:17px;font-weight:900}
-.reward p{color:#d3c5aa;font-size:13px;line-height:1.6}
-.prizes{display:flex;flex-wrap:wrap;gap:8px}
-.prize{
-  padding:9px 11px;border-radius:10px;
-  background:#19150f;border:1px solid #72562a;
-  color:#ffe2a0;font-size:12px;font-weight:800;
-}
-.reward-note{font-size:11px!important;color:#b5a78d!important}
-.gift-section{
-  display:flex;align-items:center;gap:17px;
-  padding:17px;border:1px solid #5b4827;border-radius:19px;
-  background:linear-gradient(110deg,#282014,#1b1812);
-  margin:22px 0;cursor:pointer;transition:.25s;
-}
-.gift-section:hover{
-  transform:translateY(-3px);border-color:#ffd45e;
-  box-shadow:0 0 22px #ffc94d30;
-}
-.gift-image{
-  width:75px;height:75px;object-fit:contain;
-  filter:drop-shadow(0 0 12px #ffcc4d55);
-  animation:giftBounce 2.4s ease-in-out infinite;
-}
-@keyframes giftBounce{50%{transform:translateY(-6px) rotate(4deg)}}
-.gift-text{flex:1}
-.gift-text strong{color:#ffdc7b;font-size:16px}
-.gift-text p{font-size:12px;color:#bdb19a;line-height:1.5;margin:6px 0 0}
-.gift-arrow{font-size:23px;color:#ffd45e}
-.section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  margin:30px 2px 14px;
-}
-.section-title h2{font-size:18px;margin:0;color:#fff0c7}
-#refresh{
-  border:1px solid #8b692d;background:#382b17;
-  color:#ffe09a;padding:10px 14px;border-radius:11px;
-  font-weight:bold;cursor:pointer;
-}
-#leaderboard{display:flex;flex-direction:column;gap:11px}
-.player{
-  position:relative;display:flex;align-items:center;gap:12px;
-  padding:14px;background:#1c1a15;
-  border:1px solid #383126;border-radius:17px;
-  min-width:0;overflow:hidden;transition:.25s;
-}
-.player:hover{transform:translateY(-2px);border-color:#8b713d}
-.player.first{
-  border:1px solid #e6b947;
-  background:linear-gradient(110deg,#493819,#282014,#1d1a14);
-  box-shadow:0 0 19px #eebd4530;
-  animation:leaderGlow 3s ease-in-out infinite alternate;
-}
-@keyframes leaderGlow{
-  to{box-shadow:0 0 27px #eebd4560,0 0 45px #eebd4515}
-}
-.player.second{
-  border-color:#999da7;
-  background:linear-gradient(100deg,#302f32,#1c1a15);
-}
-.player.third{
-  border-color:#aa7144;
-  background:linear-gradient(100deg,#382719,#1c1a15);
-}
-.rank{
-  width:30px;flex-shrink:0;text-align:center;
-  font-weight:900;color:#bcb5a8;font-size:15px;
-}
-.first .rank{color:#ffdb68;font-size:19px}
-.second .rank{color:#d9dce5}
-.third .rank{color:#d99b67}
-.avatar-wrap{position:relative;flex-shrink:0}
-.avatar{
-  width:48px;height:48px;border-radius:50%;
-  object-fit:cover;background:#38332b;
-  border:2px solid #555044;
-  display:grid;place-items:center;font-weight:bold;color:white;
-}
-.first .avatar{border-color:#ffd45e;box-shadow:0 0 12px #ffd45e66}
-.second .avatar{border-color:#c6c8d0}
-.third .avatar{border-color:#c58a58}
-.status{
-  position:absolute;right:0;bottom:0;width:12px;height:12px;
-  border:2px solid #1d1a15;border-radius:50%;background:#777;
-}
-.status.online{background:#36d477}
-.player-info{flex:1;min-width:0}
-.player-name{
-  font-size:14px;font-weight:900;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;
-}
-.player-status{color:#aaa49a;font-size:11px;margin-top:5px}
-.xp{color:#ed7eaa;font-size:14px;font-weight:900;white-space:nowrap}
-.first .xp{color:#ffda73}
-.medal{font-size:19px;flex-shrink:0}
-.message{
-  text-align:center;padding:25px 15px;background:#1d1a15;
-  border:1px solid #3c3425;border-radius:15px;
-  color:#bdb5a5;line-height:1.6;font-size:14px;
-}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#17150fee;border-top:1px solid #393020;
-  display:flex;justify-content:space-around;
-  padding:11px 5px calc(11px + env(safe-area-inset-bottom));
-  z-index:10;backdrop-filter:blur(12px);
-}
-.nav-item{
-  color:#99948a;text-decoration:none;display:flex;
-  flex-direction:column;align-items:center;gap:5px;
-  font-size:10px;min-width:55px;
-}
-.nav-item svg{width:22px;height:22px}
-.nav-item.active{color:#ffcf62}
-@media(max-width:420px){
-  h1{font-size:29px}
-  .player{gap:9px;padding:11px}
-  .avatar{width:42px;height:42px}
-  .xp{font-size:12px}
+
+@media(max-width:350px) {
+  #search { width:90px; }
+  .player { gap:6px; }
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="brand">Fluenta</div>
-  <a class="back" href="index.html">Home</a>
+  <a href="index.html" class="logo">Fluenta<span>.</span></a>
+  <a href="index.html" class="home">← Home</a>
 </header>
 
 <main>
-  <div class="heading">
-    <div class="crown">👑</div>
-    <h1>THE LEADERBOARD</h1>
-    <div class="gold-line"></div>
-    <div class="subtitle">Rise above. Keep learning. Become a champion.</div>
-  </div>
 
-  <section class="champion">
-    <div class="champion-content">
-      <div class="champion-label">★ FLUENTA'S TOP LEARNER ★</div>
-      <div class="champion-crown">👑</div>
-      <img id="championAvatar" class="champion-avatar"
-           src="" alt="Champion avatar" style="display:none">
-      <div class="champion-name" id="championName">Finding our champion...</div>
-      <div class="champion-xp" id="championXP">— XP</div>
-      <div class="champion-message">The number one spot belongs to a star!</div>
+  <section class="hero">
+    <div class="tag">The Fluenta League</div>
+    <h1>Rise to the <span>top.</span></h1>
+    <p class="subtitle">Learn more. Earn XP. Make your mark.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <small>Total learners</small>
+      <strong id="learnerCount">—</strong>
+    </div>
+    <div class="stat">
+      <small>Your position</small>
+      <strong class="pink" id="myRank">—</strong>
+    </div>
+    <div class="stat">
+      <small>Your XP</small>
+      <strong id="myXP">—</strong>
     </div>
   </section>
 
-  <section class="reward">
-    <div class="reward-title">🏆 WEEKLY CHAMPION REWARD</div>
-    <p>Stay at number 1 for seven consecutive days to qualify for these special rewards!</p>
-    <div class="prizes">
-      <div class="prize">+100 XP</div>
-      <div class="prize">+5 streak days</div>
-      <div class="prize">+200 gems</div>
-      <div class="prize">Battery ×25</div>
-    </div>
-    <p class="reward-note">Weekly reward tracking and automatic delivery will be activated after the Supabase setup.</p>
-  </section>
-
-  <div class="gift-section" onclick="openGift()">
-    <img class="gift-image" src="gift.png" alt="Fluenta gift box"
-         onerror="this.style.opacity='.35';this.alt='Add gift.png to this folder'">
-    <div class="gift-text">
-      <strong>YOUR CHAMPION GIFT</strong>
-      <p>Open your special gift and see what's waiting for you!</p>
-    </div>
-    <div class="gift-arrow">›</div>
+  <div class="section-title">
+    <h2>Top three</h2>
+    <div class="live"><span class="live-dot"></span> Live</div>
   </div>
+
+  <section class="podium" id="podium">
+    <div class="empty">Loading the champions…</div>
+  </section>
 
   <div class="section-title">
     <h2>All learners</h2>
-    <button id="refresh" onclick="loadLeaderboard()">↻ Refresh</button>
+    <span style="color:var(--muted);font-size:11px">Ranked by XP</span>
   </div>
 
-  <div id="leaderboard">
-    <div class="message">Loading Fluenta learners...</div>
-  </div>
+  <section class="board">
+    <div class="board-header">
+      <strong>Leaderboard</strong>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search…" aria-label="Search learners">
+        <button id="refresh" type="button">Refresh ↻</button>
+      </div>
+    </div>
+
+    <div id="message" class="message">Loading learners…</div>
+    <div id="leaderboard"></div>
+  </section>
+
+  <p class="footer">Your next lesson could change everything.</p>
+
 </main>
 
 <nav class="bottom-nav">
-  <a class="nav-item" href="index.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/>
-    </svg>Home
+  <a class="nav-item" href="index.html" aria-label="Home">
+    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
   </a>
-  <a class="nav-item" href="lessons.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21Z"/>
-      <path d="M4 5.5v15M8 7h8"/>
-    </svg>Lessons
+  <a class="nav-item" href="lessons.html" aria-label="Lessons">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v15M8 7h8"/></svg>
   </a>
-  <a class="nav-item active" href="leaderboard.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
-      <path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
-    </svg>Rankings
+  <a class="nav-item" href="chat.html" aria-label="Chat">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8 8 0 1 1 21 11.5z"/></svg>
   </a>
-  <a class="nav-item" href="chat.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8 8 0 1 1 21 11.5Z"/>
-    </svg>Chat
+  <a class="nav-item active" href="leaderboard.html" aria-label="Leaderboard">
+    <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg>
+  </a>
+  <a class="nav-item" href="shop.html" aria-label="Shop">
+    <svg viewBox="0 0 24 24"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-8h6v8"/></svg>
   </a>
 </nav>
 
 <script>
+/* KEEP THESE CONNECTED TO YOUR EXISTING SUPABASE PROJECT */
+
 const SUPABASE_URL = "https://offvwlcozbmkznyxrvtz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VAd6QJyP3qyfXo0D1xbpMw_VgUDIUYP";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let currentUser = null;
+let learners = [];
+let refreshTimer = null;
+let loading = false;
 
-// PASTE YOUR GIFT LINK BETWEEN THE QUOTES BELOW.
-const GIFT_LINK = "TYPE YOUR GIFT";
+const $ = id => document.getElementById(id);
 
-function openGift(){
-  if(GIFT_LINK === "TYPE YOUR GIFT" || !GIFT_LINK.trim()){
-    alert("Add your gift link where it says TYPE YOUR GIFT in the code first!");
-    return;
-  }
-  window.open(GIFT_LINK,"_blank","noopener,noreferrer");
+function nameOf(person) {
+  return person.full_name || person.username || "Fluenta learner";
 }
 
-async function startLeaderboard(){
-  const {data,error} = await db.auth.getSession();
-
-  if(error || !data.session){
-    document.getElementById("leaderboard").innerHTML =
-      '<div class="message">Please sign in to your Fluenta account first.<br><br><a style="color:#ffcf62" href="index.html">Go to Fluenta</a></div>';
-    document.getElementById("championName").textContent="Sign in to see the champion";
-    return;
-  }
-
-  currentUser = data.session.user;
-  await updateMyOnlineStatus();
-  await loadLeaderboard();
-
-  setInterval(updateMyOnlineStatus,30000);
-  setInterval(loadLeaderboard,30000);
-}
-
-async function updateMyOnlineStatus(){
-  if(!currentUser)return;
-
-  await db.from("profiles")
-    .update({last_seen:new Date().toISOString()})
-    .eq("id",currentUser.id);
-}
-
-async function loadLeaderboard(){
-  const container = document.getElementById("leaderboard");
-  container.innerHTML = '<div class="message">Updating the rankings...</div>';
-
-  const {data,error} = await db.from("profiles")
-    .select("id, username, full_name, xp, avatar_url, last_seen");
-
-  if(error){
-    container.innerHTML =
-      '<div class="message">Could not load the leaderboard.<br><br>' +
-      escapeHTML(error.message) + '</div>';
-    return;
-  }
-
-  if(!data || data.length===0){
-    container.innerHTML='<div class="message">No learners have registered yet.</div>';
-    document.getElementById("championName").textContent="Waiting for our first champion";
-    document.getElementById("championXP").textContent="0 XP";
-    return;
-  }
-
-  data.sort((a,b)=>{
-    const xpA=Number(a.xp||0);
-    const xpB=Number(b.xp||0);
-    if(xpA!==xpB)return xpB-xpA;
-
-    const nameA=(a.full_name||a.username||"Learner").trim();
-    const nameB=(b.full_name||b.username||"Learner").trim();
-    return nameA.localeCompare(nameB,undefined,{sensitivity:"base"});
-  });
-
-  // Update the large champion display.
-  const champion=data[0];
-  const championName=champion.full_name||champion.username||"Learner";
-  const championAvatar=document.getElementById("championAvatar");
-
-  document.getElementById("championName").textContent=championName;
-  document.getElementById("championXP").textContent=
-    Number(champion.xp||0).toLocaleString()+" XP";
-
-  if(champion.avatar_url){
-    championAvatar.src=champion.avatar_url;
-    championAvatar.style.display="inline-block";
-  }else{
-    championAvatar.style.display="none";
-  }
-
-  container.innerHTML="";
-
-  data.forEach((person,index)=>{
-    const name=person.full_name||person.username||"Learner";
-    const xp=Number(person.xp||0);
-    const isOnline=person.last_seen &&
-      (Date.now()-new Date(person.last_seen).getTime())<120000;
-
-    const card=document.createElement("div");
-    let rankClass="";
-    if(index===0)rankClass=" first";
-    else if(index===1)rankClass=" second";
-    else if(index===2)rankClass=" third";
-
-    card.className="player"+rankClass;
-
-    const avatar=person.avatar_url
-      ? '<img class="avatar" src="'+escapeHTML(person.avatar_url)+'" alt="Profile picture">'
-      : '<div class="avatar">'+escapeHTML(name.charAt(0).toUpperCase())+'</div>';
-
-    const medals=["👑","🥈","🥉"];
-    const medal=index<3?medals[index]:"";
-
-    card.innerHTML=
-      '<div class="rank">'+(index+1)+'</div>'+
-      '<div class="avatar-wrap">'+avatar+
-      '<span class="status '+(isOnline?"online":"")+'"></span></div>'+
-      '<div class="player-info">'+
-      '<div class="player-name">'+escapeHTML(name)+'</div>'+
-      '<div class="player-status">'+(isOnline?"Online":"Offline")+'</div>'+
-      '</div>'+
-      '<div class="xp">'+xp.toLocaleString()+' XP</div>'+
-      '<div class="medal">'+medal+'</div>';
-
-    container.appendChild(card);
-  });
-}
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -466,7 +633,256 @@ function escapeHTML(value){
   })[char]);
 }
 
+function isOnline(lastSeen) {
+  if (!lastSeen) return false;
+
+  const time = new Date(lastSeen).getTime();
+  const age = Date.now() - time;
+
+  return Number.isFinite(time) && age >= 0 && age < 90000;
+}
+
+function makeAvatar(person, className) {
+  const name = nameOf(person);
+  const initial = escapeHTML(name.trim().charAt(0).toUpperCase() || "F");
+
+  if (person.avatar_url) {
+    return `
+      <img
+        class="${className}"
+        src="${escapeHTML(person.avatar_url)}"
+        alt="${escapeHTML(name)}"
+        loading="lazy"
+        onerror="this.outerHTML='<div class=\\'initial\\'>${initial}</div>'"
+      >
+    `;
+  }
+
+  return `<div class="initial">${initial}</div>`;
+}
+
+/* ONLINE STATUS */
+
+async function updateOnlineStatus() {
+  if (!currentUser) return;
+
+  const { error } = await db
+    .from("profiles")
+    .update({ last_seen: new Date().toISOString() })
+    .eq("id", currentUser.id);
+
+  if (error) {
+    console.warn("Online status update failed:", error.message);
+  }
+}
+
+/* TOP THREE */
+
+function renderPodium() {
+  const podium = $("podium");
+
+  if (!learners.length) {
+    podium.innerHTML = `
+      <div class="empty">
+        No learners yet. Be the first to earn XP!
+      </div>
+    `;
+    return;
+  }
+
+  const slots = [
+    { person: learners[1], rank: 2, className: "second", medal: "Ⅱ" },
+    { person: learners[0], rank: 1, className: "first", medal: "✦" },
+    { person: learners[2], rank: 3, className: "third", medal: "Ⅲ" }
+  ].filter(slot => slot.person);
+
+  podium.innerHTML = slots.map(slot => {
+    const person = slot.person;
+    const mine = currentUser && person.id === currentUser.id;
+
+    return `
+      <article class="podium-card ${slot.className}">
+        <div class="medal">${slot.medal}</div>
+        ${makeAvatar(person, "avatar")}
+        <div class="podium-name">${escapeHTML(nameOf(person))}</div>
+        <div class="podium-xp">
+          ${(Number(person.xp) || 0).toLocaleString()} XP
+        </div>
+        <div class="place">
+          ${slot.rank === 1 ? "1st place" :
+            slot.rank === 2 ? "2nd place" : "3rd place"}
+        </div>
+        ${mine ? '<span class="you">YOU</span>' : ""}
+      </article>
+    `;
+  }).join("");
+}
+
+/* LEARNER LIST */
+
+function renderList() {
+  const term = $("search").value.trim().toLowerCase();
+
+  const filtered = learners.filter(person =>
+    nameOf(person).toLowerCase().includes(term)
+  );
+
+  if (!filtered.length) {
+    $("leaderboard").innerHTML = `
+      <div class="empty">No learners match that search.</div>
+    `;
+    return;
+  }
+
+  $("leaderboard").innerHTML = filtered.map(person => {
+    const rank = learners.findIndex(p => p.id === person.id) + 1;
+    const mine = currentUser && person.id === currentUser.id;
+    const online = isOnline(person.last_seen);
+
+    return `
+      <div class="player ${mine ? "me" : ""}">
+        <div class="rank">#${rank}</div>
+
+        <div class="player-avatar">
+          ${makeAvatar(person, "")}
+          <span class="online-dot ${online ? "online" : ""}"></span>
+        </div>
+
+        <div class="player-info">
+          <div class="player-name">
+            ${escapeHTML(nameOf(person))}
+            ${mine ? '<span style="color:var(--pink2)"> · YOU</span>' : ""}
+          </div>
+          <div class="player-status ${online ? "online-text" : ""}">
+            ${online ? "Online now" : "Offline"}
+          </div>
+        </div>
+
+        <div class="xp">
+          ${(Number(person.xp) || 0).toLocaleString()} XP
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* PERSONAL SUMMARY */
+
+function renderStats() {
+  $("learnerCount").textContent = learners.length.toLocaleString();
+
+  const myPosition = learners.findIndex(
+    person => currentUser && person.id === currentUser.id
+  );
+
+  if (myPosition === -1) {
+    $("myRank").textContent = "—";
+    $("myXP").textContent = "—";
+    return;
+  }
+
+  $("myRank").textContent = `#${myPosition + 1}`;
+
+  $("myXP").textContent =
+    (Number(learners[myPosition].xp) || 0).toLocaleString();
+}
+
+/* LOAD DATA */
+
+async function loadLeaderboard() {
+  if (loading) return;
+  loading = true;
+
+  $("refresh").disabled = true;
+  $("refresh").textContent = "Loading…";
+
+  if (!learners.length) {
+    $("message").textContent = "Loading learners…";
+  } else {
+    $("message").textContent = "Updating rankings…";
+  }
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("id, username, full_name, xp, avatar_url, last_seen")
+    .order("xp", { ascending: false });
+
+  loading = false;
+  $("refresh").disabled = false;
+  $("refresh").textContent = "Refresh ↻";
+
+  if (error) {
+    $("message").textContent =
+      "Could not load learners. Check your Supabase connection and profile permissions.";
+
+    console.error("Leaderboard error:", error.message);
+    return;
+  }
+
+  learners = (data || []).slice().sort((a, b) =>
+    (Number(b.xp) || 0) - (Number(a.xp) || 0)
+  );
+
+  $("message").textContent = "";
+
+  renderPodium();
+  renderStats();
+  renderList();
+}
+
+/* START */
+
+async function startLeaderboard() {
+  $("message").textContent = "Connecting to Fluenta…";
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    $("message").textContent =
+      "Please sign in to your Fluenta account to join the leaderboard.";
+
+    $("podium").innerHTML = `
+      <div class="empty">Sign in to enter the learning league.</div>
+    `;
+
+    return;
+  }
+
+  currentUser = data.session.user;
+
+  await updateOnlineStatus();
+  await loadLeaderboard();
+
+  refreshTimer = setInterval(async () => {
+    if (!document.hidden) {
+      await updateOnlineStatus();
+      await loadLeaderboard();
+    }
+  }, 30000);
+}
+
+/* BUTTONS AND SEARCH */
+
+$("refresh").addEventListener("click", async () => {
+  await updateOnlineStatus();
+  await loadLeaderboard();
+});
+
+$("search").addEventListener("input", renderList);
+
+document.addEventListener("visibilitychange", async () => {
+  if (!document.hidden && currentUser) {
+    await updateOnlineStatus();
+    await loadLeaderboard();
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  if (refreshTimer) clearInterval(refreshTimer);
+});
+
 startLeaderboard();
 </script>
+
 </body>
 </html>
